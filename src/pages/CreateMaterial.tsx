@@ -20,7 +20,8 @@ import {
   calculateCompleteness,
   generateLongDescription,
   generateShortDescription,
-  getMissingMandatoryAttributes
+  getMissingMandatoryAttributes,
+  resolveTemplate
 } from "../services/descriptionEngine";
 import { Card, CardBody, CardHeader } from "../components/ui/Card";
 import { ProgressSteps } from "../components/ui/ProgressSteps";
@@ -55,7 +56,7 @@ export function CreateMaterial() {
 
   const noun = nouns.find((n) => n.id === nounId);
   const modifier = modifiers.find((m) => m.id === modifierId);
-  const template = noun ? templates.find((t) => t.id === noun.attributeTemplateId) : undefined;
+  const template = resolveTemplate(noun, modifierId ?? undefined, templates);
   const category = categories.find((c) => c.id === categoryId);
 
   const shortDescription = useMemo(

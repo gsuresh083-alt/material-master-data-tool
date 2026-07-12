@@ -69,7 +69,20 @@ export const modifiers: Modifier[] = [
   { id: "mod-ceramic", name: "CERAMIC", definition: "Ceramic wear-resistant construction.", status: "Active" },
   { id: "mod-nbr", name: "NBR", definition: "Nitrile rubber elastomer.", status: "Active" },
   { id: "mod-viton", name: "VITON", definition: "Fluoroelastomer (FKM) construction.", status: "Active" },
-  { id: "mod-silicone", name: "SILICONE", definition: "Silicone elastomer construction.", status: "Active" }
+  { id: "mod-silicone", name: "SILICONE", definition: "Silicone elastomer construction.", status: "Active" },
+  // --- Governance catch-all modifiers ---
+  {
+    id: "mod-oem",
+    name: "OEM",
+    definition: "Proprietary original equipment manufacturer spare, identified by OEM part number against parent equipment.",
+    status: "Active"
+  },
+  {
+    id: "mod-apd",
+    name: "AS PER DRAWING",
+    definition: "Item fabricated or procured strictly to an engineering drawing and revision.",
+    status: "Active"
+  }
 ];
 
 export const nouns: Noun[] = [
@@ -369,6 +382,16 @@ export const nouns: Noun[] = [
     categoryId: "cat-sealing",
     modifierIds: ["mod-nbr", "mod-viton", "mod-silicone"],
     attributeTemplateId: "tmpl-oring",
+    status: "Active"
+  },
+  {
+    id: "noun-spare",
+    name: "SPARE",
+    definition:
+      "Catch-all noun for items that cannot be generically specified: proprietary OEM spares (identify by OEM + part number + parent equipment) and fabricated items made to a drawing. The template switches with the selected modifier.",
+    categoryId: "cat-general",
+    modifierIds: ["mod-oem", "mod-apd"],
+    attributeTemplateId: "tmpl-oem",
     status: "Active"
   }
 ];

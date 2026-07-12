@@ -1,6 +1,26 @@
 import type { AppSettings, AttributeTemplate, MaterialSpecification, Noun, Modifier } from "../types";
 import { formatSpecificationValue, standardizeText } from "./standardizationEngine";
 
+/**
+ * Resolve the attribute template for a noun + modifier combination.
+ * A template that names the modifier in `modifierIds` wins (e.g. the SPARE
+ * noun resolves to the OEM template for the OEM modifier and to the
+ * As-Per-Drawing template for AS PER DRAWING); otherwise the noun's default
+ * template applies.
+ */
+export const resolveTemplate = (
+  noun: Noun | undefined,
+  modifierId: string | undefined,
+  templates: AttributeTemplate[]
+): AttributeTemplate | undefined => {
+  if (!noun) return undefined;
+  if (modifierId) {
+    const specific = templates.find((t) => t.nounId === noun.id && t.modifierIds?.includes(modifierId));
+    if (specific) return specific;
+  }
+  return templates.find((t) => t.id === noun.attributeTemplateId);
+};
+
 export const getMissingMandatoryAttributes = (template: AttributeTemplate, specifications: MaterialSpecification) =>
   template.attributes.filter((attribute) => attribute.mandatory && !specifications[attribute.key]);
 

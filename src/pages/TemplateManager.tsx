@@ -104,7 +104,8 @@ export function TemplateManager() {
   const previewData = useMemo(() => {
     if (!template) return { short: "", long: "" };
     const noun = nouns.find((n) => n.id === template.nounId);
-    const modifier = noun ? modifiers.find((m) => m.id === noun.modifierIds[0]) : undefined;
+    const previewModifierId = template.modifierIds?.[0] ?? noun?.modifierIds[0];
+    const modifier = modifiers.find((m) => m.id === previewModifierId);
     const sample = Object.fromEntries(
       template.attributes.map((a) => [
         a.key,

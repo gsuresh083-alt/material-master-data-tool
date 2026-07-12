@@ -530,6 +530,60 @@ export const attributeTemplates: AttributeTemplate[] = [
       attr("partNumber", "Part Number", false, undefined, "Text", 6, undefined, "partNumber")
     ],
     status: "Draft"
+  },
+
+  // ---------------------------------------------------------------------------
+  // Governance catch-all templates for the SPARE noun. These are resolved by
+  // modifier (modifierIds), not only by noun — see resolveTemplate().
+  // ---------------------------------------------------------------------------
+  {
+    id: "tmpl-oem",
+    name: "OEM Spare Template",
+    nounId: "noun-spare",
+    modifierIds: ["mod-oem"],
+    attributes: [
+      attr("equipmentName", "Parent Equipment", true, undefined, "Text", 1, undefined, "primary",
+        "Machine the spare belongs to, e.g. JAW CRUSHER, SINTER FAN"),
+      attr("equipmentModel", "Equipment Model / Type", true, undefined, "Text", 2, undefined, "secondary",
+        "OEM model of the parent equipment, e.g. CH440, M2BAX 315"),
+      attr("manufacturer", "Manufacturer (OEM)", true, undefined, "Text", 3, undefined, "manufacturer",
+        "Original equipment manufacturer — mandatory for OEM spares"),
+      attr("partNumber", "OEM Part Number", true, undefined, "Text", 4, undefined, "secondary",
+        "OEM catalogue part number — mandatory; included in the short description"),
+      attr("positionRef", "Position / Item Ref", false, undefined, "Text", 5, undefined, undefined,
+        "Item reference in the OEM parts manual or BOM"),
+      attr("oemDescription", "OEM Catalogue Description", false, undefined, "Text", 6, undefined, undefined,
+        "Description exactly as printed in the OEM parts catalogue"),
+      attr("machineSerial", "Machine Serial No", false, undefined, "Text", 7, undefined, undefined,
+        "Serial number when the spare is serial-specific"),
+      attr("model", "Model Number", false, undefined, "Text", 8, undefined, "model")
+    ],
+    status: "Active"
+  },
+  {
+    id: "tmpl-apd",
+    name: "As Per Drawing Template",
+    nounId: "noun-spare",
+    modifierIds: ["mod-apd"],
+    attributes: [
+      attr("drawingNumber", "Drawing Number", true, undefined, "Text", 1, undefined, "primary",
+        "Engineering drawing number — mandatory; included in the short description"),
+      attr("revision", "Drawing Revision", true, undefined, "Text", 2, undefined, "secondary",
+        "Revision of the drawing the item must be made to"),
+      attr("itemNumber", "Item / Position No", false, undefined, "Text", 3, undefined, "secondary",
+        "Position number on the drawing when it covers an assembly"),
+      attr("materialOfConstruction", "Material of Construction", false, undefined, "Dropdown", 4,
+        ["MS", "CS", "SS304", "SS316", "EN8", "EN19", "EN24", "CI", "BRONZE"], undefined,
+        "MOC as specified on the drawing"),
+      attr("dimensions", "Overall Dimensions", false, "MM", "Text", 5, undefined, undefined,
+        "Key envelope dimensions, e.g. 250 X 120 X 40"),
+      attr("weight", "Unit Weight", false, "KG", "Number", 6),
+      attr("heatTreatment", "Heat Treatment / Hardness", false, undefined, "Text", 7),
+      attr("manufacturer", "Fabricator / Vendor", false, undefined, "Text", 8, undefined, "manufacturer",
+        "Approved fabricator, if restricted"),
+      attr("partNumber", "Part Number", false, undefined, "Text", 9, undefined, "partNumber")
+    ],
+    status: "Active"
   }
 ];
 
