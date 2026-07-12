@@ -9,6 +9,7 @@ const mobileItems: { key: RouteKey; label: string }[] = [
   { key: "create", label: "Create" },
   { key: "search", label: "Search" },
   { key: "duplicates", label: "Duplicates" },
+  { key: "approvals", label: "Approvals" },
   { key: "library", label: "Library" },
   { key: "templates", label: "Templates" },
   { key: "catalogue", label: "Catalogue" },

@@ -18,6 +18,7 @@ import { clearState, loadState, saveState } from "../services/storage";
 import { createRepository } from "../services/repository";
 import { generateMaterialCode } from "../services/materialCode";
 import { uid } from "../utils/cn";
+import { useAuth } from "./AuthStore";
 
 export type RouteKey =
   | "dashboard"
@@ -28,6 +29,8 @@ export type RouteKey =
   | "duplicates"
   | "catalogue"
   | "quality"
+  | "approvals"
+  | "users"
   | "settings";
 
 export type NewMaterialInput = Omit<Material, "id" | "code" | "createdAt">;
@@ -51,6 +54,8 @@ interface AppContextValue {
   // material actions
   createMaterial: (input: NewMaterialInput) => Material;
   updateMaterialStatus: (id: string, status: Material["status"]) => void;
+  /** Reviewer/admin decision on a Submitted material. */
+  reviewMaterial: (id: string, approve: boolean, comment: string) => void;
   // library actions
   addNoun: (noun: Omit<Noun, "id">) => Noun;
   updateNoun: (noun: Noun) => void;
@@ -89,6 +94,7 @@ const mergeWithSeeds = <T extends { id: string; seedRevision?: number }>(
 };
 
 export function AppProvider({ children }: { children: ReactNode }) {
+  const { enabled: authEnabled, profile } = useAuth();
   const persisted = loadState();
 
   const [materials, setMaterials] = useState<Material[]>(persisted?.materials ?? mockMaterials);
@@ -194,11 +200,19 @@ export function AppProvider({ children }: { children: ReactNode }) {
     (input: NewMaterialInput) => {
       const category = categories.find((c) => c.id === input.categoryId);
       const code = generateMaterialCode(settings, category);
+      const now = new Date().toISOString();
+      // Database mode routes new records through the approval workflow;
+      // local single-operator mode activates immediately.
+      const workflow = authEnabled;
       const material: Material = {
         ...input,
         id: uid("mat"),
         code,
-        createdAt: new Date().toISOString()
+        createdAt: now,
+        status: workflow ? "Submitted" : input.status,
+        createdBy: profile?.uid,
+        createdByEmail: profile?.email,
+        submittedAt: workflow ? now : undefined
       };
       const nextSettings = { ...settings, nextSequence: settings.nextSequence + 1 };
       setMaterials((prev) => [material, ...prev]);
@@ -207,7 +221,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       repo.saveSettings(nextSettings);
       return material;
     },
-    [categories, settings, repo]
+    [categories, settings, repo, authEnabled, profile]
   );
 
   const updateMaterialStatus = useCallback(
@@ -219,6 +233,24 @@ export function AppProvider({ children }: { children: ReactNode }) {
       repo.upsertMaterial(updated);
     },
     [materials, repo]
+  );
+
+  const reviewMaterial = useCallback(
+    (id: string, approve: boolean, comment: string) => {
+      const current = materials.find((m) => m.id === id);
+      if (!current) return;
+      const updated: Material = {
+        ...current,
+        status: approve ? "Active" : "Rejected",
+        reviewedBy: profile?.uid,
+        reviewedByEmail: profile?.email,
+        reviewedAt: new Date().toISOString(),
+        reviewComment: comment || undefined
+      };
+      setMaterials((prev) => prev.map((m) => (m.id === id ? updated : m)));
+      repo.upsertMaterial(updated);
+    },
+    [materials, repo, profile]
   );
 
   const addNoun = useCallback(
@@ -311,6 +343,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       navigate,
       createMaterial,
       updateMaterialStatus,
+      reviewMaterial,
       addNoun,
       updateNoun,
       addModifier,
@@ -336,6 +369,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       navigate,
       createMaterial,
       updateMaterialStatus,
+      reviewMaterial,
       addNoun,
       updateNoun,
       addModifier,

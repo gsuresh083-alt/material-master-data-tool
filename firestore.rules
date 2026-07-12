@@ -1,10 +1,63 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    // Phase 2: any signed-in user may read/write the material master.
-    // Tighten per-collection when roles (cataloguer/reviewer/admin) arrive.
-    match /{document=**} {
-      allow read, write: if request.auth != null;
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function userRole() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role;
+    }
+
+    function isReviewer() {
+      return signedIn() && userRole() in ['reviewer', 'admin'];
+    }
+
+    function isAdmin() {
+      return signedIn() && userRole() == 'admin';
+    }
+
+    // User profiles: everyone signed-in can read (emails shown in workflow);
+    // a user may create only their own profile; only admins change roles.
+    match /users/{uid} {
+      allow read: if signedIn();
+      allow create: if signedIn() && request.auth.uid == uid;
+      allow update: if isAdmin();
+      allow delete: if isAdmin();
+    }
+
+    // Materials: any signed-in user reads and creates (as Submitted/Draft).
+    // Only reviewers/admins may change status to Active/Rejected (approval);
+    // requesters may still update their own non-final records.
+    match /materials/{id} {
+      allow read: if signedIn();
+      allow create: if signedIn();
+      allow update: if isReviewer()
+        || (signedIn()
+            && resource.data.createdBy == request.auth.uid
+            && request.resource.data.status in ['Draft', 'Submitted']);
+      allow delete: if isAdmin();
+    }
+
+    // Governance data: read for all signed-in users, write for reviewer/admin.
+    match /nouns/{id} {
+      allow read: if signedIn();
+      allow write: if isReviewer();
+    }
+    match /modifiers/{id} {
+      allow read: if signedIn();
+      allow write: if isReviewer();
+    }
+    match /templates/{id} {
+      allow read: if signedIn();
+      allow write: if isReviewer();
+    }
+
+    // Config (description rules + material code sequence): the sequence is
+    // bumped on every material creation, so all signed-in users may write.
+    match /config/{id} {
+      allow read, write: if signedIn();
     }
   }
 }

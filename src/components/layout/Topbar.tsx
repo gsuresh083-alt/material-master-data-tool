@@ -14,6 +14,8 @@ const titles: Record<RouteKey, { title: string; crumb: string }> = {
   templates: { title: "Attribute Templates", crumb: "Governance" },
   catalogue: { title: "Material Catalogue", crumb: "Governance" },
   quality: { title: "Data Quality Dashboard", crumb: "Governance" },
+  approvals: { title: "Approvals", crumb: "Governance" },
+  users: { title: "Users & Roles", crumb: "System" },
   settings: { title: "Settings", crumb: "System" }
 };
 

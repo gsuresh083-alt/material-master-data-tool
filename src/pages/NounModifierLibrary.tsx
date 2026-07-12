@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import { Plus, Pencil, Link2, Tags } from "lucide-react";
 import { useApp } from "../store/AppStore";
+import { useAuth } from "../store/AuthStore";
 import type { Noun } from "../types";
 import { Card, CardHeader } from "../components/ui/Card";
 import { Button, Field, Input, Select, Textarea } from "../components/ui/controls";
@@ -10,6 +11,8 @@ import { Modal } from "../components/ui/Modal";
 
 export function NounModifierLibrary() {
   const { nouns, modifiers, templates, categories, addNoun, updateNoun, addModifier, mapModifierToNoun, pushToast } = useApp();
+  const { role } = useAuth();
+  const canGovern = role === "reviewer" || role === "admin";
   const [query, setQuery] = useState("");
   const [editing, setEditing] = useState<Noun | null>(null);
   const [showAddNoun, setShowAddNoun] = useState(false);
@@ -99,14 +102,16 @@ export function NounModifierLibrary() {
           title="Noun–Modifier Library"
           subtitle={`${nouns.length} nouns · ${modifiers.length} modifiers`}
           action={
-            <div className="flex gap-2">
-              <Button variant="subtle" onClick={() => setShowAddModifier(true)}>
-                <Plus className="h-4 w-4" /> Modifier
-              </Button>
-              <Button onClick={() => setShowAddNoun(true)}>
-                <Plus className="h-4 w-4" /> Noun
-              </Button>
-            </div>
+            canGovern && (
+              <div className="flex gap-2">
+                <Button variant="subtle" onClick={() => setShowAddModifier(true)}>
+                  <Plus className="h-4 w-4" /> Modifier
+                </Button>
+                <Button onClick={() => setShowAddNoun(true)}>
+                  <Plus className="h-4 w-4" /> Noun
+                </Button>
+              </div>
+            )
           }
         />
         <div className="border-b border-steel-100 px-5 py-3">
@@ -147,14 +152,16 @@ export function NounModifierLibrary() {
                       <Badge tone={n.status === "Active" ? "success" : "neutral"}>{n.status}</Badge>
                     </td>
                     <td className="px-5 py-3">
-                      <div className="flex justify-end gap-1">
-                        <Button variant="ghost" onClick={() => setMapTarget(n)} title="Map modifier">
-                          <Link2 className="h-4 w-4" />
-                        </Button>
-                        <Button variant="ghost" onClick={() => setEditing({ ...n })} title="Edit noun">
-                          <Pencil className="h-4 w-4" />
-                        </Button>
-                      </div>
+                      {canGovern && (
+                        <div className="flex justify-end gap-1">
+                          <Button variant="ghost" onClick={() => setMapTarget(n)} title="Map modifier">
+                            <Link2 className="h-4 w-4" />
+                          </Button>
+                          <Button variant="ghost" onClick={() => setEditing({ ...n })} title="Edit noun">
+                            <Pencil className="h-4 w-4" />
+                          </Button>
+                        </div>
+                      )}
                     </td>
                   </tr>
                 );

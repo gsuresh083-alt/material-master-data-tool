@@ -1,29 +1,59 @@
 import { createContext, useContext, useEffect, useState } from "react";
 import type { ReactNode } from "react";
 import { isAuthEnabled, watchAuth, type User } from "../services/auth";
+import { ensureUserProfile } from "../services/userProfile";
+import type { Role, UserProfile } from "../types";
 
 interface AuthContextValue {
   /** False in pure local-storage mode — the app then runs without a login. */
   enabled: boolean;
   user: User | null;
+  profile: UserProfile | null;
+  /** Effective role. Local mode acts as admin (single-operator prototype). */
+  role: Role;
   loading: boolean;
 }
 
-const AuthContext = createContext<AuthContextValue>({ enabled: false, user: null, loading: false });
+const AuthContext = createContext<AuthContextValue>({
+  enabled: false,
+  user: null,
+  profile: null,
+  role: "admin",
+  loading: false
+});
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
+  const [profile, setProfile] = useState<UserProfile | null>(null);
   const [loading, setLoading] = useState(isAuthEnabled);
 
   useEffect(() => {
     if (!isAuthEnabled) return;
     return watchAuth((next) => {
       setUser(next);
-      setLoading(false);
+      if (!next) {
+        setProfile(null);
+        setLoading(false);
+        return;
+      }
+      ensureUserProfile(next)
+        .then(setProfile)
+        .catch((error) => {
+          console.error("Failed to load user profile:", error);
+          // Fall back to least privilege if the profile cannot be loaded.
+          setProfile({ uid: next.uid, email: next.email ?? "", role: "cataloguer", createdAt: new Date().toISOString() });
+        })
+        .finally(() => setLoading(false));
     });
   }, []);
 
-  return <AuthContext.Provider value={{ enabled: isAuthEnabled, user, loading }}>{children}</AuthContext.Provider>;
+  const role: Role = isAuthEnabled ? (profile?.role ?? "cataloguer") : "admin";
+
+  return (
+    <AuthContext.Provider value={{ enabled: isAuthEnabled, user, profile, role, loading }}>
+      {children}
+    </AuthContext.Provider>
+  );
 }
 
 export function useAuth() {

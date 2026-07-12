@@ -1,4 +1,13 @@
-export type RecordStatus = "Active" | "Draft" | "Inactive" | "Blocked";
+export type RecordStatus = "Active" | "Draft" | "Submitted" | "Rejected" | "Inactive" | "Blocked";
+
+export type Role = "cataloguer" | "reviewer" | "admin";
+
+export interface UserProfile {
+  uid: string;
+  email: string;
+  role: Role;
+  createdAt: string;
+}
 export type AttributeDataType = "Text" | "Number" | "Dropdown" | "Boolean" | "Date";
 export type DuplicateClassification =
   | "Probable Duplicate"
@@ -86,6 +95,14 @@ export interface Material {
   duplicateRisk: number;
   status: RecordStatus;
   createdAt: string;
+  // Approval workflow stamps (populated in database mode)
+  createdBy?: string;
+  createdByEmail?: string;
+  submittedAt?: string;
+  reviewedBy?: string;
+  reviewedByEmail?: string;
+  reviewedAt?: string;
+  reviewComment?: string;
 }
 
 export interface DuplicateScoreBreakdown {

@@ -224,7 +224,12 @@ export function CreateMaterial() {
         <Card>
           <CardBody className="py-10 text-center">
             <CheckCircle2 className="mx-auto h-14 w-14 text-signal-600" />
-            <h2 className="mt-4 text-xl font-bold text-ink-900">Material Created</h2>
+            <h2 className="mt-4 text-xl font-bold text-ink-900">
+              {created.status === "Submitted" ? "Submitted for Approval" : "Material Created"}
+            </h2>
+            {created.status === "Submitted" && (
+              <p className="mt-1 text-xs text-steel-500">A reviewer will approve or reject this request — track it under Approvals.</p>
+            )}
             <p className="mt-1 font-mono text-lg font-semibold text-signal-600">{created.code}</p>
             <p className="mx-auto mt-3 max-w-md rounded-lg bg-steel-50 px-4 py-2 font-mono text-sm text-ink-900">
               {created.shortDescription}
@@ -540,7 +545,7 @@ export function CreateMaterial() {
 
                 <div className="flex justify-end">
                   <Button onClick={submit} disabled={!noun || !modifier || !categoryId}>
-                    <CheckCircle2 className="h-4 w-4" /> Submit Material Record
+                    <CheckCircle2 className="h-4 w-4" /> {app.dataSource === "firestore" ? "Submit for Approval" : "Submit Material Record"}
                   </Button>
                 </div>
               </CardBody>

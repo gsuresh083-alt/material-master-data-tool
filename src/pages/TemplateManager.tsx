@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import { ClipboardList, Plus, Trash2, ChevronUp, ChevronDown, Eye } from "lucide-react";
 import { useApp } from "../store/AppStore";
+import { useAuth } from "../store/AuthStore";
 import type { Attribute, AttributeDataType, AttributeTemplate } from "../types";
 import { generateShortDescription, generateLongDescription } from "../services/descriptionEngine";
 import { Card, CardBody, CardHeader } from "../components/ui/Card";
@@ -14,6 +15,8 @@ const ROLES: NonNullable<Attribute["descriptionRole"]>[] = ["primary", "secondar
 
 export function TemplateManager() {
   const { templates, nouns, modifiers, settings, saveTemplate, pushToast } = useApp();
+  const { role } = useAuth();
+  const canGovern = role === "reviewer" || role === "admin";
   const [selectedId, setSelectedId] = useState(templates[0]?.id ?? "");
   const [draft, setDraft] = useState<AttributeTemplate | null>(null);
   const [showPreview, setShowPreview] = useState(false);
@@ -130,9 +133,11 @@ export function TemplateManager() {
           title="Attribute Template Manager"
           subtitle="Define which technical attributes each material family captures"
           action={
-            <Button onClick={() => setShowNew(true)}>
-              <Plus className="h-4 w-4" /> New Template
-            </Button>
+            canGovern && (
+              <Button onClick={() => setShowNew(true)}>
+                <Plus className="h-4 w-4" /> New Template
+              </Button>
+            )
           }
         />
         <CardBody className="flex flex-col gap-3 sm:flex-row sm:items-end">
@@ -154,9 +159,11 @@ export function TemplateManager() {
           </Field>
           <div className="flex gap-2">
             {!dirty ? (
-              <Button variant="subtle" onClick={beginEdit}>
-                Edit Template
-              </Button>
+              canGovern && (
+                <Button variant="subtle" onClick={beginEdit}>
+                  Edit Template
+                </Button>
+              )
             ) : (
               <>
                 <Button onClick={save}>Save Template</Button>

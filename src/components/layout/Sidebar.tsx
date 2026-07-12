@@ -8,26 +8,36 @@ import {
   Boxes,
   ShieldCheck,
   Settings as SettingsIcon,
-  Layers3
+  Layers3,
+  ClipboardCheck,
+  Users as UsersIcon
 } from "lucide-react";
 import { useApp, type RouteKey } from "../../store/AppStore";
+import { useAuth } from "../../store/AuthStore";
 import { cn } from "../../utils/cn";
 
-const items: { key: RouteKey; label: string; icon: typeof LayoutDashboard; group: string }[] = [
+const items: { key: RouteKey; label: string; icon: typeof LayoutDashboard; group: string; adminOnly?: boolean }[] = [
   { key: "dashboard", label: "Dashboard", icon: LayoutDashboard, group: "Overview" },
   { key: "create", label: "Create Material", icon: PlusCircle, group: "Create" },
   { key: "search", label: "Material Search", icon: Search, group: "Create" },
   { key: "duplicates", label: "Duplicate Check", icon: Copy, group: "Create" },
+  { key: "approvals", label: "Approvals", icon: ClipboardCheck, group: "Governance" },
   { key: "library", label: "Noun–Modifier Library", icon: Library, group: "Governance" },
   { key: "templates", label: "Attribute Templates", icon: ClipboardList, group: "Governance" },
   { key: "catalogue", label: "Material Catalogue", icon: Boxes, group: "Governance" },
   { key: "quality", label: "Data Quality", icon: ShieldCheck, group: "Governance" },
+  { key: "users", label: "Users & Roles", icon: UsersIcon, group: "System", adminOnly: true },
   { key: "settings", label: "Settings", icon: SettingsIcon, group: "System" }
 ];
 
 export function Sidebar() {
-  const { route, navigate, dataSource } = useApp();
-  const groups = [...new Set(items.map((i) => i.group))];
+  const { route, navigate, dataSource, materials } = useApp();
+  const { role, enabled } = useAuth();
+  const pendingCount = materials.filter((m) => m.status === "Submitted").length;
+  const canReview = role === "reviewer" || role === "admin";
+
+  const visible = items.filter((i) => !i.adminOnly || role === "admin");
+  const groups = [...new Set(visible.map((i) => i.group))];
 
   return (
     <aside className="hidden w-64 shrink-0 flex-col border-r border-ink-800 bg-ink-900 lg:flex">
@@ -45,7 +55,7 @@ export function Sidebar() {
         {groups.map((group) => (
           <div key={group} className="mb-4">
             <p className="px-2 pb-1.5 text-[10px] font-semibold uppercase tracking-widest text-steel-500">{group}</p>
-            {items
+            {visible
               .filter((i) => i.group === group)
               .map((item) => {
                 const Icon = item.icon;
@@ -60,7 +70,12 @@ export function Sidebar() {
                     )}
                   >
                     <Icon className="h-4 w-4 shrink-0" />
-                    <span className="truncate">{item.label}</span>
+                    <span className="flex-1 truncate text-left">{item.label}</span>
+                    {item.key === "approvals" && canReview && pendingCount > 0 && (
+                      <span className="rounded-full bg-amber-500 px-1.5 py-0.5 text-[10px] font-bold text-ink-950">
+                        {pendingCount}
+                      </span>
+                    )}
                   </button>
                 );
               })}
@@ -79,7 +94,7 @@ export function Sidebar() {
           {dataSource === "firestore" ? "Firebase Firestore connected" : "Local storage mode"}
         </p>
         <p className="text-[11px] text-steel-500">
-          {dataSource === "firestore" ? "Cloud database · offline cache" : "Configure Firebase in .env.local"}
+          {enabled ? `Role: ${role}` : "Configure Firebase in .env.local"}
         </p>
       </div>
     </aside>

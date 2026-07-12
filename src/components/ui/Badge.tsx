@@ -29,6 +29,8 @@ export function Badge({ tone = "neutral", children, className }: { tone?: Tone; 
 const statusTone: Record<RecordStatus, Tone> = {
   Active: "success",
   Draft: "info",
+  Submitted: "warning",
+  Rejected: "danger",
   Inactive: "neutral",
   Blocked: "danger"
 };

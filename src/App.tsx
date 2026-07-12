@@ -11,6 +11,8 @@ import { NounModifierLibrary } from "./pages/NounModifierLibrary";
 import { TemplateManager } from "./pages/TemplateManager";
 import { MaterialCatalogue } from "./pages/MaterialCatalogue";
 import { DataQuality } from "./pages/DataQuality";
+import { Approvals } from "./pages/Approvals";
+import { Users } from "./pages/Users";
 import { Settings } from "./pages/Settings";
 
 function Splash({ title, subtitle }: { title: string; subtitle: string }) {
@@ -41,6 +43,10 @@ function Router() {
       return <MaterialCatalogue />;
     case "quality":
       return <DataQuality />;
+    case "approvals":
+      return <Approvals />;
+    case "users":
+      return <Users />;
     case "settings":
       return <Settings />;
     default:

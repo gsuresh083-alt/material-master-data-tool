@@ -207,7 +207,7 @@ export function MaterialCatalogue() {
           <div className="flex gap-2">
             <Select value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)}>
               <option value="">All status</option>
-              {(["Active", "Draft", "Inactive", "Blocked"] as RecordStatus[]).map((s) => (
+              {(["Active", "Draft", "Submitted", "Rejected", "Inactive", "Blocked"] as RecordStatus[]).map((s) => (
                 <option key={s}>{s}</option>
               ))}
             </Select>

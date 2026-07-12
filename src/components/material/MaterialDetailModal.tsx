@@ -53,6 +53,23 @@ export function MaterialDetailModal({ material, onClose }: { material: Material 
             </div>
           </div>
 
+          {(material.createdByEmail || material.reviewedByEmail) && (
+            <div className="rounded-xl border border-steel-100 p-3">
+              <p className="mb-1 text-[10px] font-semibold uppercase tracking-wide text-steel-500">Approval Workflow</p>
+              <div className="grid grid-cols-1 gap-x-6 sm:grid-cols-2">
+                <KeyValue label="Requested By" value={material.createdByEmail} />
+                <KeyValue label="Submitted" value={material.submittedAt ? formatDate(material.submittedAt) : undefined} />
+                <KeyValue label="Reviewed By" value={material.reviewedByEmail} />
+                <KeyValue label="Reviewed" value={material.reviewedAt ? formatDate(material.reviewedAt) : undefined} />
+              </div>
+              {material.reviewComment && (
+                <p className="mt-2 rounded-lg bg-steel-50 px-3 py-2 text-xs text-ink-800">
+                  <span className="font-semibold">Review comment:</span> {material.reviewComment}
+                </p>
+              )}
+            </div>
+          )}
+
           <div className="rounded-xl border border-steel-100 p-3">
             <p className="mb-1 text-[10px] font-semibold uppercase tracking-wide text-steel-500">Technical Attributes</p>
             <div className="grid grid-cols-1 gap-x-6 sm:grid-cols-2">
