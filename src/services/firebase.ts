@@ -16,6 +16,9 @@ const config = {
   appId: import.meta.env.VITE_FIREBASE_APP_ID
 };
 
+/** Exposed so a secondary Firebase App instance can be spun up (e.g. to create a user without signing out the current session). */
+export const firebaseConfig = config;
+
 export const isFirebaseConfigured = Boolean(config.apiKey && config.projectId && config.appId);
 
 let app: FirebaseApp | null = null;

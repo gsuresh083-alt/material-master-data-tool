@@ -3,6 +3,7 @@ import { AuthProvider, useAuth } from "./store/AuthStore";
 import { AppShell } from "./components/layout/AppShell";
 import { ToastHost } from "./components/ui/ToastHost";
 import { Login } from "./pages/Login";
+import { ForcePasswordChange } from "./pages/ForcePasswordChange";
 import { Dashboard } from "./pages/Dashboard";
 import { CreateMaterial } from "./pages/CreateMaterial";
 import { MaterialSearch } from "./pages/MaterialSearch";
@@ -55,7 +56,7 @@ function Router() {
 }
 
 function Gate() {
-  const { enabled, user, loading } = useAuth();
+  const { enabled, user, profile, loading } = useAuth();
 
   if (loading) {
     return (
@@ -67,6 +68,9 @@ function Gate() {
 
   // Firebase mode requires a signed-in user; local mode runs open.
   if (enabled && !user) return <Login />;
+
+  // Admin-provisioned accounts must set their own password before entering the app.
+  if (enabled && profile?.mustChangePassword) return <ForcePasswordChange />;
 
   return (
     <AppProvider>

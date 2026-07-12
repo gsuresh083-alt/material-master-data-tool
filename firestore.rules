@@ -19,11 +19,16 @@ service cloud.firestore {
     }
 
     // User profiles: everyone signed-in can read (emails shown in workflow);
-    // a user may create only their own profile; only admins change roles.
+    // a user may create their own profile (self sign-up), or an admin may
+    // create one for someone else (admin-provisioned accounts). Only admins
+    // change roles; a user may clear their own mustChangePassword flag after
+    // setting a new password, nothing else.
     match /users/{uid} {
       allow read: if signedIn();
-      allow create: if signedIn() && request.auth.uid == uid;
-      allow update: if isAdmin();
+      allow create: if signedIn() && (request.auth.uid == uid || isAdmin());
+      allow update: if isAdmin()
+        || (signedIn() && request.auth.uid == uid
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(["mustChangePassword"]));
       allow delete: if isAdmin();
     }
 

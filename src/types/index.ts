@@ -7,6 +7,10 @@ export interface UserProfile {
   email: string;
   role: Role;
   createdAt: string;
+  /** Set when an admin creates the account; the user must set their own password before using the app. */
+  mustChangePassword?: boolean;
+  /** uid of the admin who created this account, absent for self-registered users. */
+  createdBy?: string;
 }
 export type AttributeDataType = "Text" | "Number" | "Dropdown" | "Boolean" | "Date";
 export type DuplicateClassification =

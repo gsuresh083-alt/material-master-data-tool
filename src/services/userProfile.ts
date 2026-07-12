@@ -43,3 +43,9 @@ export async function updateUserRole(uid: string, role: Role): Promise<void> {
   if (!db) return;
   await updateDoc(doc(db, "users", uid), { role });
 }
+
+export async function clearMustChangePassword(uid: string): Promise<void> {
+  const db = getDb();
+  if (!db) return;
+  await updateDoc(doc(db, "users", uid), { mustChangePassword: false });
+}

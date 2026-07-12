@@ -12,6 +12,8 @@ interface AuthContextValue {
   /** Effective role. Local mode acts as admin (single-operator prototype). */
   role: Role;
   loading: boolean;
+  /** Re-fetches the current user's Firestore profile (e.g. after clearing mustChangePassword). */
+  refreshProfile: () => Promise<void>;
 }
 
 const AuthContext = createContext<AuthContextValue>({
@@ -19,7 +21,8 @@ const AuthContext = createContext<AuthContextValue>({
   user: null,
   profile: null,
   role: "admin",
-  loading: false
+  loading: false,
+  refreshProfile: async () => {}
 });
 
 export function AuthProvider({ children }: { children: ReactNode }) {
@@ -49,8 +52,17 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const role: Role = isAuthEnabled ? (profile?.role ?? "cataloguer") : "admin";
 
+  const refreshProfile = async () => {
+    if (!user) return;
+    try {
+      setProfile(await ensureUserProfile(user));
+    } catch (error) {
+      console.error("Failed to refresh user profile:", error);
+    }
+  };
+
   return (
-    <AuthContext.Provider value={{ enabled: isAuthEnabled, user, profile, role, loading }}>
+    <AuthContext.Provider value={{ enabled: isAuthEnabled, user, profile, role, loading, refreshProfile }}>
       {children}
     </AuthContext.Provider>
   );
