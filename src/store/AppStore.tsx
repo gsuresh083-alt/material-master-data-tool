@@ -15,6 +15,7 @@ import { attributeTemplates as seedTemplates } from "../data/attributeTemplates"
 import { defaultSettings } from "../data/settings";
 import { mockMaterials } from "../data/mockMaterials";
 import { clearState, loadState, saveState } from "../services/storage";
+import { createRepository } from "../services/repository";
 import { generateMaterialCode } from "../services/materialCode";
 import { uid } from "../utils/cn";
 
@@ -40,6 +41,9 @@ interface AppContextValue {
   categories: Category[];
   settings: AppSettings;
   toasts: ToastMessage[];
+  // persistence
+  dataSource: "local" | "firestore";
+  initializing: boolean;
   // navigation
   route: RouteKey;
   routeParams: Record<string, unknown>;
@@ -66,8 +70,9 @@ const AppContext = createContext<AppContextValue | null>(null);
 
 /**
  * Union persisted rows with seed rows added in later releases.
- * User edits win (persisted entry kept); brand-new seed ids are appended so
- * catalogue growth reaches existing installations.
+ * User edits win (persisted entry kept) unless the seed ships a higher
+ * seedRevision (schema upgrade); brand-new seed ids are appended so catalogue
+ * growth reaches existing installations.
  */
 const mergeWithSeeds = <T extends { id: string; seedRevision?: number }>(
   persisted: T[] | undefined,
@@ -75,8 +80,6 @@ const mergeWithSeeds = <T extends { id: string; seedRevision?: number }>(
 ): T[] => {
   if (!persisted) return seeds;
   const seedById = new Map(seeds.map((row) => [row.id, row]));
-  // A seed shipped with a higher revision supersedes the persisted copy
-  // (schema upgrade); otherwise the persisted row (user edits) wins.
   const upgraded = persisted.map((row) => {
     const seed = seedById.get(row.id);
     return seed && (seed.seedRevision ?? 0) > (row.seedRevision ?? 0) ? seed : row;
@@ -101,7 +104,78 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const categories = seedCategories;
   const firstRender = useRef(true);
 
-  // Persist any mutation of the durable slices.
+  const dismissToast = useCallback((id: string) => {
+    setToasts((prev) => prev.filter((t) => t.id !== id));
+  }, []);
+
+  const pushToast = useCallback(
+    (toast: Omit<ToastMessage, "id">) => {
+      const id = uid("toast");
+      setToasts((prev) => [...prev, { ...toast, id }]);
+      window.setTimeout(() => dismissToast(id), 4200);
+    },
+    [dismissToast]
+  );
+
+  // Repository (Firestore when configured via env, otherwise localStorage-only).
+  const pushToastRef = useRef(pushToast);
+  pushToastRef.current = pushToast;
+  const repo = useMemo(
+    () =>
+      createRepository((context, error) => {
+        console.error(`Persistence error while ${context}:`, error);
+        pushToastRef.current({
+          title: "Database sync failed",
+          body: `Error while ${context}. Changes are still saved locally.`,
+          tone: "danger"
+        });
+      }),
+    []
+  );
+  const [initializing, setInitializing] = useState(repo.kind === "firestore");
+
+  // Pull state from Firestore on startup; seed it on first ever run.
+  useEffect(() => {
+    if (repo.kind !== "firestore") return;
+    let cancelled = false;
+    repo
+      .init()
+      .then(async (state) => {
+        if (cancelled) return;
+        if (state) {
+          setMaterials(state.materials);
+          setNouns(mergeWithSeeds(state.nouns, seedNouns));
+          setModifiers(mergeWithSeeds(state.modifiers, seedModifiers));
+          setTemplates(mergeWithSeeds(state.templates, seedTemplates));
+          setSettings(state.settings ?? defaultSettings);
+        } else if (repo.needsSeed) {
+          await repo.seed({ materials, nouns, modifiers, templates, settings });
+          pushToastRef.current({
+            title: "Firestore seeded",
+            body: "Initial catalogue pushed to your Firebase project.",
+            tone: "success"
+          });
+        }
+      })
+      .catch((error) => {
+        console.error("Firestore init failed:", error);
+        pushToastRef.current({
+          title: "Could not reach Firestore",
+          body: "Running from local data. Check your Firebase config and rules.",
+          tone: "warning"
+        });
+      })
+      .finally(() => {
+        if (!cancelled) setInitializing(false);
+      });
+    return () => {
+      cancelled = true;
+    };
+    // Intentionally runs once with the initial local snapshot for seeding.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [repo]);
+
+  // localStorage stays the always-on offline cache in both modes.
   useEffect(() => {
     if (firstRender.current) {
       firstRender.current = false;
@@ -116,19 +190,6 @@ export function AppProvider({ children }: { children: ReactNode }) {
     if (typeof window !== "undefined") window.scrollTo({ top: 0 });
   }, []);
 
-  const dismissToast = useCallback((id: string) => {
-    setToasts((prev) => prev.filter((t) => t.id !== id));
-  }, []);
-
-  const pushToast = useCallback(
-    (toast: Omit<ToastMessage, "id">) => {
-      const id = uid("toast");
-      setToasts((prev) => [...prev, { ...toast, id }]);
-      window.setTimeout(() => dismissToast(id), 4200);
-    },
-    [dismissToast]
-  );
-
   const createMaterial = useCallback(
     (input: NewMaterialInput) => {
       const category = categories.find((c) => c.id === input.categoryId);
@@ -139,51 +200,84 @@ export function AppProvider({ children }: { children: ReactNode }) {
         code,
         createdAt: new Date().toISOString()
       };
+      const nextSettings = { ...settings, nextSequence: settings.nextSequence + 1 };
       setMaterials((prev) => [material, ...prev]);
-      setSettings((prev) => ({ ...prev, nextSequence: prev.nextSequence + 1 }));
+      setSettings(nextSettings);
+      repo.upsertMaterial(material);
+      repo.saveSettings(nextSettings);
       return material;
     },
-    [categories, settings]
+    [categories, settings, repo]
   );
 
-  const updateMaterialStatus = useCallback((id: string, status: Material["status"]) => {
-    setMaterials((prev) => prev.map((m) => (m.id === id ? { ...m, status } : m)));
-  }, []);
+  const updateMaterialStatus = useCallback(
+    (id: string, status: Material["status"]) => {
+      const current = materials.find((m) => m.id === id);
+      if (!current) return;
+      const updated = { ...current, status };
+      setMaterials((prev) => prev.map((m) => (m.id === id ? updated : m)));
+      repo.upsertMaterial(updated);
+    },
+    [materials, repo]
+  );
 
-  const addNoun = useCallback((noun: Omit<Noun, "id">) => {
-    const created: Noun = { ...noun, id: uid("noun") };
-    setNouns((prev) => [...prev, created]);
-    return created;
-  }, []);
+  const addNoun = useCallback(
+    (noun: Omit<Noun, "id">) => {
+      const created: Noun = { ...noun, id: uid("noun") };
+      setNouns((prev) => [...prev, created]);
+      repo.upsertNoun(created);
+      return created;
+    },
+    [repo]
+  );
 
-  const updateNoun = useCallback((noun: Noun) => {
-    setNouns((prev) => prev.map((n) => (n.id === noun.id ? noun : n)));
-  }, []);
+  const updateNoun = useCallback(
+    (noun: Noun) => {
+      setNouns((prev) => prev.map((n) => (n.id === noun.id ? noun : n)));
+      repo.upsertNoun(noun);
+    },
+    [repo]
+  );
 
-  const addModifier = useCallback((modifier: Omit<Modifier, "id">) => {
-    const created: Modifier = { ...modifier, id: uid("mod") };
-    setModifiers((prev) => [...prev, created]);
-    return created;
-  }, []);
+  const addModifier = useCallback(
+    (modifier: Omit<Modifier, "id">) => {
+      const created: Modifier = { ...modifier, id: uid("mod") };
+      setModifiers((prev) => [...prev, created]);
+      repo.upsertModifier(created);
+      return created;
+    },
+    [repo]
+  );
 
-  const mapModifierToNoun = useCallback((nounId: string, modifierId: string) => {
-    setNouns((prev) =>
-      prev.map((n) =>
-        n.id === nounId && !n.modifierIds.includes(modifierId)
-          ? { ...n, modifierIds: [...n.modifierIds, modifierId] }
-          : n
-      )
-    );
-  }, []);
+  const mapModifierToNoun = useCallback(
+    (nounId: string, modifierId: string) => {
+      const current = nouns.find((n) => n.id === nounId);
+      if (!current || current.modifierIds.includes(modifierId)) return;
+      const updated = { ...current, modifierIds: [...current.modifierIds, modifierId] };
+      setNouns((prev) => prev.map((n) => (n.id === nounId ? updated : n)));
+      repo.upsertNoun(updated);
+    },
+    [nouns, repo]
+  );
 
-  const saveTemplate = useCallback((template: AttributeTemplate) => {
-    setTemplates((prev) => {
-      const exists = prev.some((t) => t.id === template.id);
-      return exists ? prev.map((t) => (t.id === template.id ? template : t)) : [...prev, template];
-    });
-  }, []);
+  const saveTemplate = useCallback(
+    (template: AttributeTemplate) => {
+      setTemplates((prev) => {
+        const exists = prev.some((t) => t.id === template.id);
+        return exists ? prev.map((t) => (t.id === template.id ? template : t)) : [...prev, template];
+      });
+      repo.upsertTemplate(template);
+    },
+    [repo]
+  );
 
-  const updateSettings = useCallback((next: AppSettings) => setSettings(next), []);
+  const updateSettings = useCallback(
+    (next: AppSettings) => {
+      setSettings(next);
+      repo.saveSettings(next);
+    },
+    [repo]
+  );
 
   const resetAll = useCallback(() => {
     clearState();
@@ -192,7 +286,14 @@ export function AppProvider({ children }: { children: ReactNode }) {
     setModifiers(seedModifiers);
     setTemplates(seedTemplates);
     setSettings(defaultSettings);
-  }, []);
+    void repo.reset({
+      materials: mockMaterials,
+      nouns: seedNouns,
+      modifiers: seedModifiers,
+      templates: seedTemplates,
+      settings: defaultSettings
+    });
+  }, [repo]);
 
   const value = useMemo<AppContextValue>(
     () => ({
@@ -203,6 +304,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
       categories,
       settings,
       toasts,
+      dataSource: repo.kind,
+      initializing,
       route,
       routeParams,
       navigate,
@@ -226,6 +329,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
       categories,
       settings,
       toasts,
+      repo.kind,
+      initializing,
       route,
       routeParams,
       navigate,

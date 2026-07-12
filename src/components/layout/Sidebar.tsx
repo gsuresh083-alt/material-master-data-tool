@@ -26,7 +26,7 @@ const items: { key: RouteKey; label: string; icon: typeof LayoutDashboard; group
 ];
 
 export function Sidebar() {
-  const { route, navigate } = useApp();
+  const { route, navigate, dataSource } = useApp();
   const groups = [...new Set(items.map((i) => i.group))];
 
   return (
@@ -69,8 +69,18 @@ export function Sidebar() {
       </nav>
 
       <div className="border-t border-ink-800 px-5 py-3">
-        <p className="text-[11px] text-steel-500">Phase 1 · Local Prototype</p>
-        <p className="text-[11px] text-steel-500">No backend · localStorage</p>
+        <p className="flex items-center gap-1.5 text-[11px] text-steel-500">
+          <span
+            className={cn(
+              "inline-block h-2 w-2 rounded-full",
+              dataSource === "firestore" ? "bg-emerald-400" : "bg-amber-400"
+            )}
+          />
+          {dataSource === "firestore" ? "Firebase Firestore connected" : "Local storage mode"}
+        </p>
+        <p className="text-[11px] text-steel-500">
+          {dataSource === "firestore" ? "Cloud database · offline cache" : "Configure Firebase in .env.local"}
+        </p>
       </div>
     </aside>
   );

@@ -48,6 +48,24 @@ npm test           # engine unit tests (Vitest)
 - **materialCode.ts** — configurable MAT-000001 or category-prefix (MEC-/ELE-/INS-) codes
 - **storage.ts** — versioned localStorage persistence (swap for a REST client in Phase 2)
 
+## Firebase (Firestore) database
+
+The app runs in **local storage mode** by default. To enable the cloud database:
+
+1. Go to [console.firebase.google.com](https://console.firebase.google.com) → **Add project** (Analytics optional).
+2. In the project: **Build → Firestore Database → Create database** → start in **test mode** (Phase 2 has no auth yet — lock down the rules before real use).
+3. **Project settings → Your apps → Web (`</>`) → Register app**, then copy the `firebaseConfig` values.
+4. `cp .env.example .env.local` and paste the values into the matching `VITE_FIREBASE_*` keys.
+5. Restart the dev server (`npm run dev`).
+
+On first launch the app **seeds Firestore automatically** with the sample catalogue
+(collections: `materials`, `nouns`, `modifiers`, `templates`, `config/settings`).
+The sidebar footer shows the active data source. All writes go through to Firestore;
+localStorage remains the offline cache. Without config, everything keeps working locally.
+
+> Security note: test-mode rules are world-readable/writable for 30 days. Add
+> Firebase Authentication + rules before putting real data in.
+
 ## Architecture notes for Phase 2
 
 - All domain types live in `src/types/index.ts` and map 1:1 to future database tables.

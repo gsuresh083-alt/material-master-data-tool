@@ -11,8 +11,19 @@ import { MaterialCatalogue } from "./pages/MaterialCatalogue";
 import { DataQuality } from "./pages/DataQuality";
 import { Settings } from "./pages/Settings";
 
+function InitSplash() {
+  return (
+    <div className="flex min-h-[60vh] flex-col items-center justify-center gap-3">
+      <div className="h-10 w-10 animate-spin rounded-full border-4 border-steel-200 border-t-signal-600" />
+      <p className="text-sm font-semibold text-ink-900">Connecting to Firebase…</p>
+      <p className="text-xs text-steel-500">Loading the material master from Firestore</p>
+    </div>
+  );
+}
+
 function Router() {
-  const { route } = useApp();
+  const { route, initializing } = useApp();
+  if (initializing) return <InitSplash />;
   switch (route) {
     case "create":
       return <CreateMaterial />;
