@@ -1,0 +1,10 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Phase 2: any signed-in user may read/write the material master.
+    // Tighten per-collection when roles (cataloguer/reviewer/admin) arrive.
+    match /{document=**} {
+      allow read, write: if request.auth != null;
+    }
+  }
+}
