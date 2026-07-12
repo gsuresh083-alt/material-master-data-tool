@@ -82,7 +82,88 @@ export const modifiers: Modifier[] = [
     name: "AS PER DRAWING",
     definition: "Item fabricated or procured strictly to an engineering drawing and revision.",
     status: "Active"
-  }
+  },
+  // --- Steel-plant modifiers: refractory & continuous casting ---
+  { id: "mod-sen", name: "SUBMERGED ENTRY", definition: "Submerged entry nozzle (SEN) for mould feeding.", status: "Active" },
+  { id: "mod-shroud", name: "LADLE SHROUD", definition: "Ladle-to-tundish shroud tube.", status: "Active" },
+  { id: "mod-monoblock", name: "MONOBLOCK", definition: "Monoblock stopper geometry.", status: "Active" },
+  { id: "mod-lowcement", name: "LOW CEMENT", definition: "Low cement castable formulation.", status: "Active" },
+  { id: "mod-densecast", name: "DENSE", definition: "Dense castable formulation.", status: "Active" },
+  { id: "mod-insulating", name: "INSULATING", definition: "Insulating (lightweight) formulation.", status: "Active" },
+  { id: "mod-acidref", name: "ACID", definition: "Acidic refractory chemistry (silica based).", status: "Active" },
+  { id: "mod-basicref", name: "BASIC", definition: "Basic refractory chemistry (magnesia based).", status: "Active" },
+  { id: "mod-neutralref", name: "NEUTRAL", definition: "Neutral refractory chemistry (alumina/chrome).", status: "Active" },
+  { id: "mod-upper", name: "UPPER", definition: "Upper position component.", status: "Active" },
+  { id: "mod-lower", name: "LOWER", definition: "Lower position component.", status: "Active" },
+  { id: "mod-porous", name: "POROUS", definition: "Porous gas-permeable construction.", status: "Active" },
+  { id: "mod-slot", name: "SLOT", definition: "Slot / directional gas passage construction.", status: "Active" },
+  { id: "mod-billet", name: "BILLET", definition: "Billet caster section.", status: "Active" },
+  { id: "mod-bloom", name: "BLOOM", definition: "Bloom caster section.", status: "Active" },
+  { id: "mod-slab", name: "SLAB", definition: "Slab caster section.", status: "Active" },
+  // --- Rolling mill ---
+  { id: "mod-work", name: "WORK", definition: "Work roll position.", status: "Active" },
+  { id: "mod-backup", name: "BACK UP", definition: "Back-up roll position.", status: "Active" },
+  { id: "mod-entry", name: "ENTRY", definition: "Entry-side guide.", status: "Active" },
+  { id: "mod-delivery", name: "DELIVERY", definition: "Delivery-side guide.", status: "Active" },
+  // --- Material handling ---
+  { id: "mod-carrying", name: "CARRYING", definition: "Carrying (troughing) idler.", status: "Active" },
+  { id: "mod-returnidler", name: "RETURN", definition: "Return idler.", status: "Active" },
+  { id: "mod-impact", name: "IMPACT", definition: "Impact idler at loading points.", status: "Active" },
+  { id: "mod-drivepulley", name: "DRIVE", definition: "Drive (head) pulley.", status: "Active" },
+  { id: "mod-tailpulley", name: "TAIL", definition: "Tail pulley.", status: "Active" },
+  { id: "mod-snub", name: "SNUB", definition: "Snub pulley.", status: "Active" },
+  { id: "mod-pu", name: "POLYURETHANE", definition: "Polyurethane construction.", status: "Active" },
+  { id: "mod-wiremesh", name: "WIRE MESH", definition: "Woven wire mesh construction.", status: "Active" },
+  // --- Pipe fittings ---
+  { id: "mod-weldneck", name: "WELD NECK", definition: "Weld neck flange.", status: "Active" },
+  { id: "mod-slipon", name: "SLIP ON", definition: "Slip-on flange.", status: "Active" },
+  { id: "mod-blind", name: "BLIND", definition: "Blind flange.", status: "Active" },
+  { id: "mod-90deg", name: "90 DEG", definition: "90 degree bend.", status: "Active" },
+  { id: "mod-45deg", name: "45 DEG", definition: "45 degree bend.", status: "Active" },
+  { id: "mod-ytype", name: "Y TYPE", definition: "Y-type strainer body.", status: "Active" },
+  { id: "mod-baskettype", name: "BASKET", definition: "Basket strainer body.", status: "Active" },
+  { id: "mod-metallic", name: "METALLIC", definition: "Metallic bellows construction.", status: "Active" },
+  { id: "mod-fabric", name: "FABRIC", definition: "Fabric expansion joint construction.", status: "Active" },
+  { id: "mod-floattrap", name: "FLOAT", definition: "Float-type steam trap.", status: "Active" },
+  { id: "mod-thermodynamic", name: "THERMODYNAMIC", definition: "Thermodynamic (disc) steam trap.", status: "Active" },
+  { id: "mod-thermostatic", name: "THERMOSTATIC", definition: "Thermostatic steam trap.", status: "Active" },
+  // --- Electrical ---
+  { id: "mod-powertx", name: "POWER", definition: "Power transformer.", status: "Active" },
+  { id: "mod-distribution", name: "DISTRIBUTION", definition: "Distribution transformer.", status: "Active" },
+  { id: "mod-currenttx", name: "CURRENT", definition: "Current transformer (CT).", status: "Active" },
+  { id: "mod-potentialtx", name: "POTENTIAL", definition: "Potential / voltage transformer (PT).", status: "Active" },
+  { id: "mod-controlrelay", name: "CONTROL", definition: "Control relay.", status: "Active" },
+  { id: "mod-protectionrelay", name: "PROTECTION", definition: "Protection relay.", status: "Active" },
+  { id: "mod-timerrelay", name: "TIMER", definition: "Timer relay.", status: "Active" },
+  { id: "mod-pushbtn", name: "PUSH", definition: "Momentary push actuator.", status: "Active" },
+  { id: "mod-emergency", name: "EMERGENCY STOP", definition: "Emergency stop actuator.", status: "Active" },
+  { id: "mod-selector", name: "SELECTOR", definition: "Selector switch actuator.", status: "Active" },
+  { id: "mod-singlecomp", name: "SINGLE COMPRESSION", definition: "Single compression cable gland.", status: "Active" },
+  { id: "mod-doublecomp", name: "DOUBLE COMPRESSION", definition: "Double compression cable gland.", status: "Active" },
+  // --- Instrumentation ---
+  { id: "mod-typek", name: "TYPE K", definition: "Type K thermocouple.", status: "Active" },
+  { id: "mod-typej", name: "TYPE J", definition: "Type J thermocouple.", status: "Active" },
+  { id: "mod-typer", name: "TYPE R", definition: "Type R thermocouple.", status: "Active" },
+  { id: "mod-types", name: "TYPE S", definition: "Type S thermocouple.", status: "Active" },
+  { id: "mod-differential", name: "DIFFERENTIAL", definition: "Differential measurement.", status: "Active" },
+  // --- Hydraulics / pneumatics ---
+  { id: "mod-2way", name: "2 WAY", definition: "2-way / 2-port valve.", status: "Active" },
+  { id: "mod-3way", name: "3 WAY", definition: "3-way / 3-port valve.", status: "Active" },
+  // --- Welding & abrasives ---
+  { id: "mod-mig", name: "MIG", definition: "MIG / GMAW process.", status: "Active" },
+  { id: "mod-tig", name: "TIG", definition: "TIG / GTAW process.", status: "Active" },
+  { id: "mod-fluxcored", name: "FLUX CORED", definition: "Flux-cored (FCAW) process.", status: "Active" },
+  { id: "mod-saw", name: "SUBMERGED ARC", definition: "Submerged arc (SAW) process.", status: "Active" },
+  { id: "mod-depressedcentre", name: "DEPRESSED CENTRE", definition: "Depressed centre grinding wheel.", status: "Active" },
+  { id: "mod-cutoff", name: "CUT OFF", definition: "Cut-off wheel.", status: "Active" },
+  { id: "mod-flap", name: "FLAP", definition: "Flap disc.", status: "Active" },
+  // --- Safety / PPE ---
+  { id: "mod-ventilated", name: "VENTILATED", definition: "Ventilated shell.", status: "Active" },
+  { id: "mod-nonventilated", name: "NON VENTILATED", definition: "Non-ventilated shell.", status: "Active" },
+  { id: "mod-leather", name: "LEATHER", definition: "Leather construction.", status: "Active" },
+  { id: "mod-heatresistant", name: "HEAT RESISTANT", definition: "Heat / flame resistant construction.", status: "Active" },
+  { id: "mod-cotton", name: "COTTON", definition: "Cotton / knitted construction.", status: "Active" },
+  { id: "mod-nitrile", name: "NITRILE", definition: "Nitrile coated construction.", status: "Active" }
 ];
 
 export const nouns: Noun[] = [
@@ -392,6 +473,267 @@ export const nouns: Noun[] = [
     categoryId: "cat-general",
     modifierIds: ["mod-oem", "mod-apd"],
     attributeTemplateId: "tmpl-oem",
+    status: "Active"
+  },
+  // --- Steel-plant nouns: refractory & continuous casting ---
+  {
+    id: "noun-nozzle",
+    name: "NOZZLE",
+    definition: "Refractory nozzle / shroud directing molten steel flow between ladle, tundish and mould.",
+    categoryId: "cat-casting",
+    modifierIds: ["mod-sen", "mod-shroud", "mod-monoblock"],
+    attributeTemplateId: "tmpl-nozzle",
+    status: "Active"
+  },
+  {
+    id: "noun-castable",
+    name: "CASTABLE",
+    definition: "Monolithic refractory castable for furnace, ladle and runner linings.",
+    categoryId: "cat-refractory",
+    modifierIds: ["mod-lowcement", "mod-densecast", "mod-insulating"],
+    attributeTemplateId: "tmpl-castable",
+    status: "Active"
+  },
+  {
+    id: "noun-rammingmass",
+    name: "RAMMING MASS",
+    definition: "Granular refractory mass rammed to form induction furnace and trough linings.",
+    categoryId: "cat-refractory",
+    modifierIds: ["mod-acidref", "mod-basicref", "mod-neutralref"],
+    attributeTemplateId: "tmpl-rammingmass",
+    status: "Active"
+  },
+  {
+    id: "noun-slidegate",
+    name: "SLIDE GATE PLATE",
+    definition: "Refractory slide gate plate controlling steel flow from ladle / tundish.",
+    categoryId: "cat-refractory",
+    modifierIds: ["mod-upper", "mod-lower"],
+    attributeTemplateId: "tmpl-slidegate",
+    status: "Active"
+  },
+  {
+    id: "noun-purgingplug",
+    name: "PURGING PLUG",
+    definition: "Porous refractory plug for inert gas purging / stirring in ladles.",
+    categoryId: "cat-refractory",
+    modifierIds: ["mod-porous", "mod-slot"],
+    attributeTemplateId: "tmpl-purgingplug",
+    status: "Active"
+  },
+  {
+    id: "noun-mould",
+    name: "MOULD",
+    definition: "Water-cooled copper mould / tube forming the strand in continuous casting.",
+    categoryId: "cat-casting",
+    modifierIds: ["mod-billet", "mod-bloom", "mod-slab"],
+    attributeTemplateId: "tmpl-mould",
+    status: "Active"
+  },
+  // --- Rolling mill ---
+  {
+    id: "noun-millroll",
+    name: "MILL ROLL",
+    definition: "Rolling mill roll (work / back-up) that reduces and shapes steel stock.",
+    categoryId: "cat-rolling",
+    modifierIds: ["mod-work", "mod-backup"],
+    attributeTemplateId: "tmpl-millroll",
+    status: "Active"
+  },
+  {
+    id: "noun-guide",
+    name: "GUIDE",
+    definition: "Entry / delivery guide directing stock into and out of mill stands.",
+    categoryId: "cat-rolling",
+    modifierIds: ["mod-entry", "mod-delivery", "mod-roller"],
+    attributeTemplateId: "tmpl-guide",
+    status: "Active"
+  },
+  // --- Material handling ---
+  {
+    id: "noun-idler",
+    name: "IDLER",
+    definition: "Conveyor idler roller supporting the belt and load.",
+    categoryId: "cat-matlhandling",
+    modifierIds: ["mod-carrying", "mod-returnidler", "mod-impact"],
+    attributeTemplateId: "tmpl-idler",
+    status: "Active"
+  },
+  {
+    id: "noun-pulley",
+    name: "PULLEY",
+    definition: "Conveyor pulley driving, tensioning or redirecting the belt.",
+    categoryId: "cat-matlhandling",
+    modifierIds: ["mod-drivepulley", "mod-tailpulley", "mod-snub"],
+    attributeTemplateId: "tmpl-pulley",
+    status: "Active"
+  },
+  {
+    id: "noun-screenpanel",
+    name: "SCREEN PANEL",
+    definition: "Screening media panel for vibrating screens in sinter / pellet / ore handling.",
+    categoryId: "cat-matlhandling",
+    modifierIds: ["mod-pu", "mod-wiremesh", "mod-rubber"],
+    attributeTemplateId: "tmpl-screenpanel",
+    status: "Active"
+  },
+  // --- Pipe fittings ---
+  {
+    id: "noun-flange",
+    name: "FLANGE",
+    definition: "Pipe flange for bolted connection of piping and equipment.",
+    categoryId: "cat-fittings",
+    modifierIds: ["mod-weldneck", "mod-slipon", "mod-blind"],
+    attributeTemplateId: "tmpl-flange",
+    status: "Active"
+  },
+  {
+    id: "noun-elbow",
+    name: "ELBOW",
+    definition: "Pipe elbow changing the direction of a piping run.",
+    categoryId: "cat-fittings",
+    modifierIds: ["mod-90deg", "mod-45deg"],
+    attributeTemplateId: "tmpl-elbow",
+    status: "Active"
+  },
+  {
+    id: "noun-strainer",
+    name: "STRAINER",
+    definition: "Inline strainer protecting pumps and valves from debris.",
+    categoryId: "cat-fittings",
+    modifierIds: ["mod-ytype", "mod-baskettype"],
+    attributeTemplateId: "tmpl-strainer",
+    status: "Active"
+  },
+  {
+    id: "noun-expjoint",
+    name: "EXPANSION JOINT",
+    definition: "Flexible joint absorbing thermal movement and vibration in piping / ducting.",
+    categoryId: "cat-fluid",
+    modifierIds: ["mod-rubber", "mod-metallic", "mod-fabric"],
+    attributeTemplateId: "tmpl-expjoint",
+    status: "Active"
+  },
+  {
+    id: "noun-steamtrap",
+    name: "STEAM TRAP",
+    definition: "Automatic valve discharging condensate while retaining steam.",
+    categoryId: "cat-fluid",
+    modifierIds: ["mod-floattrap", "mod-thermodynamic", "mod-thermostatic"],
+    attributeTemplateId: "tmpl-steamtrap",
+    status: "Active"
+  },
+  // --- Electrical ---
+  {
+    id: "noun-transformer",
+    name: "TRANSFORMER",
+    definition: "Electrical transformer for power distribution and instrument measurement.",
+    categoryId: "cat-transformers",
+    modifierIds: ["mod-powertx", "mod-distribution", "mod-currenttx", "mod-potentialtx"],
+    attributeTemplateId: "tmpl-transformer",
+    status: "Active"
+  },
+  {
+    id: "noun-relay",
+    name: "RELAY",
+    definition: "Electromechanical / static relay for control and protection circuits.",
+    categoryId: "cat-elect",
+    modifierIds: ["mod-controlrelay", "mod-protectionrelay", "mod-timerrelay"],
+    attributeTemplateId: "tmpl-relay",
+    status: "Active"
+  },
+  {
+    id: "noun-pushbutton",
+    name: "PUSH BUTTON",
+    definition: "Panel push button / actuator for operator control.",
+    categoryId: "cat-elect",
+    modifierIds: ["mod-pushbtn", "mod-emergency", "mod-selector"],
+    attributeTemplateId: "tmpl-pushbutton",
+    status: "Active"
+  },
+  {
+    id: "noun-cablegland",
+    name: "CABLE GLAND",
+    definition: "Cable gland securing and sealing cable entry into enclosures.",
+    categoryId: "cat-elect",
+    modifierIds: ["mod-singlecomp", "mod-doublecomp", "mod-flameproof"],
+    attributeTemplateId: "tmpl-cablegland",
+    status: "Active"
+  },
+  {
+    id: "noun-drive",
+    name: "DRIVE",
+    definition: "Variable speed drive / starter controlling motor speed and torque.",
+    categoryId: "cat-elect",
+    modifierIds: ["mod-ac", "mod-dc"],
+    attributeTemplateId: "tmpl-drive",
+    status: "Active"
+  },
+  // --- Instrumentation ---
+  {
+    id: "noun-thermocouple",
+    name: "THERMOCOUPLE",
+    definition: "Thermocouple temperature sensor for furnaces and process lines.",
+    categoryId: "cat-sensors",
+    modifierIds: ["mod-typek", "mod-typej", "mod-typer", "mod-types"],
+    attributeTemplateId: "tmpl-thermocouple",
+    status: "Active"
+  },
+  {
+    id: "noun-gauge",
+    name: "GAUGE",
+    definition: "Indicating gauge for pressure, temperature or differential measurement.",
+    categoryId: "cat-instr",
+    modifierIds: ["mod-pressure", "mod-temp", "mod-differential"],
+    attributeTemplateId: "tmpl-gauge",
+    status: "Active"
+  },
+  // --- Hydraulics / pneumatics ---
+  {
+    id: "noun-solenoidvalve",
+    name: "SOLENOID VALVE",
+    definition: "Electrically actuated valve for hydraulic / pneumatic circuits.",
+    categoryId: "cat-hyd",
+    modifierIds: ["mod-2way", "mod-3way", "mod-pneumatic"],
+    attributeTemplateId: "tmpl-solenoidvalve",
+    status: "Active"
+  },
+  // --- Consumables: welding & abrasives ---
+  {
+    id: "noun-weldingwire",
+    name: "WELDING WIRE",
+    definition: "Welding filler wire / electrode for fabrication and maintenance.",
+    categoryId: "cat-cons",
+    modifierIds: ["mod-mig", "mod-tig", "mod-fluxcored", "mod-saw"],
+    attributeTemplateId: "tmpl-weldingwire",
+    status: "Active"
+  },
+  {
+    id: "noun-grindingwheel",
+    name: "GRINDING WHEEL",
+    definition: "Bonded abrasive wheel / disc for grinding and cutting.",
+    categoryId: "cat-cons",
+    modifierIds: ["mod-depressedcentre", "mod-cutoff", "mod-flap"],
+    attributeTemplateId: "tmpl-grindingwheel",
+    status: "Active"
+  },
+  // --- Safety / PPE ---
+  {
+    id: "noun-helmet",
+    name: "HELMET",
+    definition: "Industrial safety helmet / hard hat.",
+    categoryId: "cat-safety",
+    modifierIds: ["mod-ventilated", "mod-nonventilated"],
+    attributeTemplateId: "tmpl-helmet",
+    status: "Active"
+  },
+  {
+    id: "noun-glove",
+    name: "GLOVE",
+    definition: "Industrial hand protection for handling, heat and cut hazards.",
+    categoryId: "cat-safety",
+    modifierIds: ["mod-leather", "mod-heatresistant", "mod-cotton", "mod-nitrile"],
+    attributeTemplateId: "tmpl-glove",
     status: "Active"
   }
 ];

@@ -655,6 +655,434 @@ export const attributeTemplates: AttributeTemplate[] = [
       attr("partNumber", "Part Number", false, undefined, "Text", 10, undefined, "partNumber")
     ],
     status: "Active"
+  },
+
+  // ===========================================================================
+  // STEEL-PLANT MATERIAL FAMILIES
+  // Active, ready-to-use templates for MRO items across coke ovens, sinter,
+  // blast furnace, steel melt shop, continuous casting, rolling mills, material
+  // handling, utilities and shops. UNSPSC codes to be assigned by governance.
+  // ===========================================================================
+
+  // ---- Refractory & Continuous Casting ----
+  {
+    id: "tmpl-nozzle",
+    name: "Casting Nozzle Template",
+    nounId: "noun-nozzle",
+    attributes: [
+      attr("nozzleType", "Nozzle Type", true, undefined, "Dropdown", 1, ["SUBMERGED ENTRY", "LADLE SHROUD", "MONOBLOCK STOPPER", "TUNDISH NOZZLE"], "primary"),
+      attr("boreDiameter", "Bore Diameter", true, "MM", "Number", 2, undefined, "primary"),
+      attr("length", "Length", true, "MM", "Number", 3, undefined, "secondary"),
+      attr("material", "Material", false, undefined, "Dropdown", 4, ["ALUMINA GRAPHITE", "ZIRCONIA GRAPHITE", "MAGNESIA CARBON"], "secondary"),
+      attr("application", "Application", false, undefined, "Text", 5, undefined, undefined, "e.g. LADLE TO TUNDISH"),
+      attr("manufacturer", "Manufacturer", false, undefined, "Text", 6, undefined, "manufacturer"),
+      attr("partNumber", "Part Number", false, undefined, "Text", 7, undefined, "partNumber")
+    ],
+    status: "Active"
+  },
+  {
+    id: "tmpl-castable",
+    name: "Refractory Castable Template",
+    nounId: "noun-castable",
+    attributes: [
+      attr("grade", "Grade / Composition", true, undefined, "Text", 1, undefined, "primary", "e.g. 60% ALUMINA LC CASTABLE"),
+      attr("aluminaContent", "Alumina Content", true, "%", "Number", 2, undefined, "primary"),
+      attr("maxServiceTemp", "Max Service Temperature", false, "C", "Number", 3, undefined, "secondary"),
+      attr("application", "Application", false, undefined, "Text", 4, undefined, undefined, "e.g. LADLE LINING, RUNNER"),
+      attr("packSize", "Pack Size", false, undefined, "Text", 5, undefined, "secondary"),
+      attr("manufacturer", "Manufacturer", false, undefined, "Text", 6, undefined, "manufacturer")
+    ],
+    status: "Active"
+  },
+  {
+    id: "tmpl-rammingmass",
+    name: "Ramming Mass Template",
+    nounId: "noun-rammingmass",
+    attributes: [
+      attr("massType", "Chemistry", true, undefined, "Dropdown", 1, ["ACID", "BASIC", "NEUTRAL"], "primary"),
+      attr("composition", "Composition", true, undefined, "Text", 2, undefined, "primary", "e.g. SILICA 98%, BORIC ACID"),
+      attr("grainSize", "Grain Size", false, "MM", "Text", 3, undefined, "secondary"),
+      attr("application", "Application", false, undefined, "Text", 4, undefined, undefined, "e.g. INDUCTION FURNACE LINING"),
+      attr("packSize", "Pack Size", false, undefined, "Text", 5, undefined, "secondary"),
+      attr("manufacturer", "Manufacturer", false, undefined, "Text", 6, undefined, "manufacturer")
+    ],
+    status: "Active"
+  },
+  {
+    id: "tmpl-slidegate",
+    name: "Slide Gate Plate Template",
+    nounId: "noun-slidegate",
+    attributes: [
+      attr("position", "Position", true, undefined, "Dropdown", 1, ["UPPER", "LOWER", "MIDDLE"], "primary"),
+      attr("size", "Size / Reference", true, undefined, "Text", 2, undefined, "primary"),
+      attr("material", "Material", false, undefined, "Dropdown", 3, ["ALUMINA CARBON", "MAGNESIA CARBON", "ZIRCONIA"], "secondary"),
+      attr("application", "Application", false, undefined, "Text", 4, undefined, undefined, "e.g. LADLE / TUNDISH"),
+      attr("drawingNumber", "Drawing Number", false, undefined, "Text", 5, undefined, "secondary"),
+      attr("manufacturer", "Manufacturer", false, undefined, "Text", 6, undefined, "manufacturer")
+    ],
+    status: "Active"
+  },
+  {
+    id: "tmpl-purgingplug",
+    name: "Purging Plug Template",
+    nounId: "noun-purgingplug",
+    attributes: [
+      attr("plugType", "Plug Type", true, undefined, "Dropdown", 1, ["POROUS", "SLOT", "DIRECTIONAL"], "primary"),
+      attr("dimensions", "Dimensions", true, "MM", "Text", 2, undefined, "primary", "e.g. 150 X 200"),
+      attr("porousMaterial", "Material", false, undefined, "Dropdown", 3, ["ALUMINA", "MAGNESIA", "CHROME CORUNDUM"], "secondary"),
+      attr("application", "Application", false, undefined, "Text", 4, undefined, undefined, "e.g. LADLE BOTTOM PURGING"),
+      attr("manufacturer", "Manufacturer", false, undefined, "Text", 5, undefined, "manufacturer")
+    ],
+    status: "Active"
+  },
+  {
+    id: "tmpl-mould",
+    name: "Continuous Casting Mould Template",
+    nounId: "noun-mould",
+    attributes: [
+      attr("section", "Caster Section", true, undefined, "Dropdown", 1, ["BILLET", "BLOOM", "SLAB"], "primary"),
+      attr("sectionSize", "Section Size", true, "MM", "Text", 2, undefined, "primary", "e.g. 150 X 150"),
+      attr("length", "Length", false, "MM", "Number", 3, undefined, "secondary"),
+      attr("material", "Material", false, undefined, "Dropdown", 4, ["COPPER", "CU-CR-ZR", "CU-AG"], "secondary"),
+      attr("plating", "Plating", false, undefined, "Dropdown", 5, ["CHROME", "NICKEL", "NONE"]),
+      attr("drawingNumber", "Drawing Number", false, undefined, "Text", 6),
+      attr("manufacturer", "Manufacturer", false, undefined, "Text", 7, undefined, "manufacturer")
+    ],
+    status: "Active"
+  },
+
+  // ---- Rolling Mill ----
+  {
+    id: "tmpl-millroll",
+    name: "Mill Roll Template",
+    nounId: "noun-millroll",
+    attributes: [
+      attr("rollType", "Roll Type", true, undefined, "Dropdown", 1, ["WORK", "BACK UP", "INTERMEDIATE"], "primary"),
+      attr("barrelDiameter", "Barrel Diameter", true, "MM", "Number", 2, undefined, "primary"),
+      attr("barrelLength", "Barrel Length", true, "MM", "Number", 3, undefined, "secondary"),
+      attr("material", "Material Grade", false, undefined, "Dropdown", 4, ["ADAMITE", "HSS", "ICDP", "SG IRON", "FORGED STEEL"], "secondary"),
+      attr("hardness", "Barrel Hardness", false, undefined, "Text", 5, undefined, undefined, "e.g. 55-60 HSC"),
+      attr("drawingNumber", "Drawing Number", false, undefined, "Text", 6, undefined, undefined, "Roll drawing / GA number"),
+      attr("manufacturer", "Manufacturer", false, undefined, "Text", 7, undefined, "manufacturer")
+    ],
+    status: "Active"
+  },
+  {
+    id: "tmpl-guide",
+    name: "Mill Guide Template",
+    nounId: "noun-guide",
+    attributes: [
+      attr("guideType", "Guide Type", true, undefined, "Dropdown", 1, ["ENTRY", "DELIVERY", "ROLLER", "TWIST"], "primary"),
+      attr("drawingNumber", "Drawing Number", true, undefined, "Text", 2, undefined, "primary", "Guide drawing number"),
+      attr("standNumber", "Stand Number", false, undefined, "Text", 3, undefined, "secondary"),
+      attr("millSection", "Mill / Product Section", false, undefined, "Text", 4, undefined, undefined, "e.g. 8MM TMT"),
+      attr("material", "Material", false, undefined, "Text", 5),
+      attr("manufacturer", "Manufacturer", false, undefined, "Text", 6, undefined, "manufacturer")
+    ],
+    status: "Active"
+  },
+
+  // ---- Material Handling ----
+  {
+    id: "tmpl-idler",
+    name: "Conveyor Idler Template",
+    nounId: "noun-idler",
+    attributes: [
+      attr("idlerType", "Idler Type", true, undefined, "Dropdown", 1, ["CARRYING", "RETURN", "IMPACT", "TRAINING"], "primary"),
+      attr("rollDiameter", "Roll Diameter", true, "MM", "Number", 2, undefined, "primary"),
+      attr("beltWidth", "Belt Width", true, "MM", "Number", 3, undefined, "secondary"),
+      attr("shaftDiameter", "Shaft Diameter", false, "MM", "Number", 4),
+      attr("length", "Roll Length", false, "MM", "Number", 5),
+      attr("bearingNumber", "Bearing Number", false, undefined, "Text", 6, undefined, undefined, "e.g. 6310"),
+      attr("manufacturer", "Manufacturer", false, undefined, "Text", 7, undefined, "manufacturer")
+    ],
+    status: "Active"
+  },
+  {
+    id: "tmpl-pulley",
+    name: "Conveyor Pulley Template",
+    nounId: "noun-pulley",
+    attributes: [
+      attr("pulleyType", "Pulley Type", true, undefined, "Dropdown", 1, ["DRIVE", "TAIL", "SNUB", "BEND", "TAKE-UP"], "primary"),
+      attr("diameter", "Diameter", true, "MM", "Number", 2, undefined, "primary"),
+      attr("faceWidth", "Face Width", true, "MM", "Number", 3, undefined, "secondary"),
+      attr("shaftDiameter", "Shaft Diameter", false, "MM", "Number", 4),
+      attr("lagging", "Lagging", false, undefined, "Dropdown", 5, ["PLAIN", "RUBBER", "CERAMIC"]),
+      attr("drawingNumber", "Drawing Number", false, undefined, "Text", 6),
+      attr("manufacturer", "Manufacturer", false, undefined, "Text", 7, undefined, "manufacturer")
+    ],
+    status: "Active"
+  },
+  {
+    id: "tmpl-screenpanel",
+    name: "Screen Panel Template",
+    nounId: "noun-screenpanel",
+    attributes: [
+      attr("panelMaterial", "Panel Material", true, undefined, "Dropdown", 1, ["POLYURETHANE", "RUBBER", "WIRE MESH", "WEDGE WIRE"], "primary"),
+      attr("aperture", "Aperture", true, "MM", "Text", 2, undefined, "primary", "e.g. 12 X 12"),
+      attr("panelSize", "Panel Size", true, "MM", "Text", 3, undefined, "secondary", "e.g. 305 X 305"),
+      attr("thickness", "Thickness", false, "MM", "Number", 4),
+      attr("fixingType", "Fixing Type", false, undefined, "Text", 5),
+      attr("manufacturer", "Manufacturer", false, undefined, "Text", 6, undefined, "manufacturer")
+    ],
+    status: "Active"
+  },
+
+  // ---- Pipe Fittings ----
+  {
+    id: "tmpl-flange",
+    name: "Flange Template",
+    nounId: "noun-flange",
+    attributes: [
+      attr("flangeType", "Flange Type", true, undefined, "Dropdown", 1, ["WELD NECK", "SLIP ON", "BLIND", "SOCKET WELD", "LAP JOINT"], "primary"),
+      attr("nominalSize", "Nominal Size", true, undefined, "Text", 2, undefined, "primary", "e.g. 4 IN / DN100"),
+      attr("pressureClass", "Pressure Class", true, undefined, "Dropdown", 3, ["150", "300", "600", "900", "PN10", "PN16", "PN40"], "secondary"),
+      attr("material", "Material", false, undefined, "Dropdown", 4, ["CS", "SS304", "SS316", "ALLOY STEEL"], "secondary"),
+      attr("faceType", "Face Type", false, undefined, "Dropdown", 5, ["RF", "FF", "RTJ"]),
+      attr("standard", "Standard", false, undefined, "Text", 6, undefined, undefined, "e.g. ASME B16.5"),
+      attr("partNumber", "Part Number", false, undefined, "Text", 7, undefined, "partNumber")
+    ],
+    status: "Active"
+  },
+  {
+    id: "tmpl-elbow",
+    name: "Elbow Template",
+    nounId: "noun-elbow",
+    attributes: [
+      attr("angle", "Angle", true, undefined, "Dropdown", 1, ["90", "45", "180"], undefined, "Modifier states the angle; captured here as a discrete value"),
+      attr("nominalSize", "Nominal Size", true, undefined, "Text", 2, undefined, "primary", "e.g. 3 IN / DN80"),
+      attr("radius", "Radius", false, undefined, "Dropdown", 3, ["LONG RADIUS", "SHORT RADIUS"], "secondary"),
+      attr("schedule", "Schedule", false, undefined, "Text", 4, undefined, undefined, "e.g. SCH40"),
+      attr("material", "Material", false, undefined, "Dropdown", 5, ["CS", "SS304", "SS316", "ALLOY STEEL"]),
+      attr("standard", "Standard", false, undefined, "Text", 6, undefined, undefined, "e.g. ASME B16.9")
+    ],
+    status: "Active"
+  },
+  {
+    id: "tmpl-strainer",
+    name: "Strainer Template",
+    nounId: "noun-strainer",
+    attributes: [
+      attr("strainerType", "Strainer Type", true, undefined, "Dropdown", 1, ["Y TYPE", "BASKET", "T TYPE"], "primary"),
+      attr("size", "Size", true, undefined, "Text", 2, undefined, "primary", "e.g. 2 IN / DN50"),
+      attr("meshSize", "Mesh / Perforation", false, undefined, "Text", 3, undefined, "secondary"),
+      attr("bodyMaterial", "Body Material", false, undefined, "Dropdown", 4, ["CI", "CS", "SS304", "SS316"]),
+      attr("endConnection", "End Connection", false, undefined, "Dropdown", 5, ["FLANGED", "THREADED", "WELDED"]),
+      attr("pressureRating", "Pressure Rating", false, "BAR", "Number", 6),
+      attr("manufacturer", "Manufacturer", false, undefined, "Text", 7, undefined, "manufacturer")
+    ],
+    status: "Active"
+  },
+  {
+    id: "tmpl-expjoint",
+    name: "Expansion Joint Template",
+    nounId: "noun-expjoint",
+    attributes: [
+      attr("jointType", "Joint Type", true, undefined, "Dropdown", 1, ["RUBBER", "METALLIC", "FABRIC", "PTFE"], "primary"),
+      attr("size", "Size", true, undefined, "Text", 2, undefined, "primary", "e.g. 8 IN / DN200"),
+      attr("movement", "Movement", false, undefined, "Text", 3, undefined, "secondary", "axial / lateral / angular"),
+      attr("material", "Material", false, undefined, "Text", 4),
+      attr("endConnection", "End Connection", false, undefined, "Dropdown", 5, ["FLANGED", "WELDED"]),
+      attr("manufacturer", "Manufacturer", false, undefined, "Text", 6, undefined, "manufacturer")
+    ],
+    status: "Active"
+  },
+  {
+    id: "tmpl-steamtrap",
+    name: "Steam Trap Template",
+    nounId: "noun-steamtrap",
+    attributes: [
+      attr("trapType", "Trap Type", true, undefined, "Dropdown", 1, ["FLOAT", "THERMODYNAMIC", "THERMOSTATIC", "INVERTED BUCKET"], "primary"),
+      attr("size", "Size", true, undefined, "Text", 2, undefined, "primary", "e.g. 1 IN / DN25"),
+      attr("endConnection", "End Connection", false, undefined, "Dropdown", 3, ["FLANGED", "THREADED", "SOCKET WELD"], "secondary"),
+      attr("maxPressure", "Max Pressure", false, "BAR", "Number", 4),
+      attr("material", "Body Material", false, undefined, "Dropdown", 5, ["CI", "CS", "SS"]),
+      attr("manufacturer", "Manufacturer", false, undefined, "Text", 6, undefined, "manufacturer")
+    ],
+    status: "Active"
+  },
+
+  // ---- Electrical ----
+  {
+    id: "tmpl-transformer",
+    name: "Transformer Template",
+    nounId: "noun-transformer",
+    attributes: [
+      attr("transformerType", "Transformer Type", true, undefined, "Dropdown", 1, ["POWER", "DISTRIBUTION", "CURRENT", "POTENTIAL", "FURNACE"], "primary"),
+      attr("rating", "Rating", true, undefined, "Text", 2, undefined, "primary", "e.g. 2 MVA / 100 KVA / 800:1 A"),
+      attr("primaryVoltage", "Primary Voltage", true, undefined, "Text", 3, undefined, "secondary", "e.g. 33 KV"),
+      attr("secondaryVoltage", "Secondary Voltage", false, undefined, "Text", 4, undefined, undefined, "e.g. 433 V"),
+      attr("vectorGroup", "Vector Group", false, undefined, "Text", 5, undefined, undefined, "e.g. Dyn11"),
+      attr("cooling", "Cooling", false, undefined, "Dropdown", 6, ["ONAN", "ONAF", "OFAF", "DRY TYPE"]),
+      attr("manufacturer", "Manufacturer", false, undefined, "Text", 7, undefined, "manufacturer"),
+      attr("model", "Model Number", false, undefined, "Text", 8, undefined, "model")
+    ],
+    status: "Active"
+  },
+  {
+    id: "tmpl-relay",
+    name: "Relay Template",
+    nounId: "noun-relay",
+    attributes: [
+      attr("relayType", "Relay Type", true, undefined, "Dropdown", 1, ["CONTROL", "PROTECTION", "TIMER", "AUXILIARY"], "primary"),
+      attr("coilVoltage", "Coil / Aux Voltage", true, "V", "Number", 2, undefined, "primary"),
+      attr("contactConfig", "Contact Configuration", false, undefined, "Text", 3, undefined, "secondary", "e.g. 2NO+2NC"),
+      attr("mounting", "Mounting", false, undefined, "Dropdown", 4, ["DIN RAIL", "PANEL", "PLUG-IN"]),
+      attr("manufacturer", "Manufacturer", false, undefined, "Text", 5, undefined, "manufacturer"),
+      attr("model", "Model Number", false, undefined, "Text", 6, undefined, "model")
+    ],
+    status: "Active"
+  },
+  {
+    id: "tmpl-pushbutton",
+    name: "Push Button Template",
+    nounId: "noun-pushbutton",
+    attributes: [
+      attr("buttonType", "Button Type", true, undefined, "Dropdown", 1, ["PUSH", "EMERGENCY STOP", "SELECTOR", "ILLUMINATED"], "primary"),
+      attr("color", "Colour", true, undefined, "Dropdown", 2, ["GREEN", "RED", "YELLOW", "BLUE", "BLACK", "WHITE"], "primary"),
+      attr("contactConfig", "Contact Configuration", false, undefined, "Text", 3, undefined, "secondary", "e.g. 1NO+1NC"),
+      attr("diameter", "Mounting Diameter", false, "MM", "Number", 4, undefined, undefined, "e.g. 22"),
+      attr("manufacturer", "Manufacturer", false, undefined, "Text", 5, undefined, "manufacturer")
+    ],
+    status: "Active"
+  },
+  {
+    id: "tmpl-cablegland",
+    name: "Cable Gland Template",
+    nounId: "noun-cablegland",
+    attributes: [
+      attr("glandType", "Gland Type", true, undefined, "Dropdown", 1, ["SINGLE COMPRESSION", "DOUBLE COMPRESSION", "FLAMEPROOF"], "primary"),
+      attr("size", "Size", true, undefined, "Text", 2, undefined, "primary", "e.g. 20MM / M25"),
+      attr("material", "Material", false, undefined, "Dropdown", 3, ["BRASS", "SS", "NYLON"], "secondary"),
+      attr("cableRange", "Cable Range", false, "MM", "Text", 4),
+      attr("thread", "Thread", false, undefined, "Text", 5),
+      attr("manufacturer", "Manufacturer", false, undefined, "Text", 6, undefined, "manufacturer")
+    ],
+    status: "Active"
+  },
+  {
+    id: "tmpl-drive",
+    name: "Variable Speed Drive Template",
+    nounId: "noun-drive",
+    attributes: [
+      attr("driveType", "Drive Type", true, undefined, "Dropdown", 1, ["AC VFD", "DC DRIVE", "SERVO", "SOFT STARTER"], undefined, "AC/DC modifier gives the family; this captures the exact drive type"),
+      attr("powerRating", "Power Rating", true, "KW", "Number", 2, undefined, "primary"),
+      attr("voltage", "Voltage", true, "V", "Number", 3, undefined, "secondary"),
+      attr("current", "Rated Current", false, "A", "Number", 4),
+      attr("manufacturer", "Manufacturer", false, undefined, "Text", 5, undefined, "manufacturer"),
+      attr("model", "Model Number", false, undefined, "Text", 6, undefined, "model"),
+      attr("partNumber", "Part Number", false, undefined, "Text", 7, undefined, "partNumber")
+    ],
+    status: "Active"
+  },
+
+  // ---- Instrumentation ----
+  {
+    id: "tmpl-thermocouple",
+    name: "Thermocouple Template",
+    nounId: "noun-thermocouple",
+    attributes: [
+      attr("tcType", "Thermocouple Type", true, undefined, "Dropdown", 1, ["K", "J", "R", "S", "T", "B", "N"], undefined, "Modifier already states the type; captured here for records"),
+      attr("sheathDiameter", "Sheath Diameter", true, "MM", "Number", 2, undefined, "primary"),
+      attr("length", "Insertion Length", true, "MM", "Number", 3, undefined, "secondary"),
+      attr("connection", "Connection", false, undefined, "Dropdown", 4, ["HEAD", "CABLE", "PLUG"]),
+      attr("calibration", "Calibration / Tolerance", false, undefined, "Text", 5),
+      attr("manufacturer", "Manufacturer", false, undefined, "Text", 6, undefined, "manufacturer")
+    ],
+    status: "Active"
+  },
+  {
+    id: "tmpl-gauge",
+    name: "Gauge Template",
+    nounId: "noun-gauge",
+    attributes: [
+      attr("gaugeType", "Gauge Type", true, undefined, "Dropdown", 1, ["PRESSURE", "TEMPERATURE", "DIFFERENTIAL", "VACUUM"], "primary"),
+      attr("dialSize", "Dial Size", true, "MM", "Number", 2, undefined, "primary"),
+      attr("range", "Range", true, undefined, "Text", 3, undefined, "secondary", "e.g. 0-10 BAR"),
+      attr("connection", "Connection", false, undefined, "Dropdown", 4, ["BOTTOM", "BACK"]),
+      attr("accuracy", "Accuracy", false, undefined, "Text", 5),
+      attr("material", "Case Material", false, undefined, "Dropdown", 6, ["SS", "MS"]),
+      attr("manufacturer", "Manufacturer", false, undefined, "Text", 7, undefined, "manufacturer")
+    ],
+    status: "Active"
+  },
+
+  // ---- Hydraulics / Pneumatics ----
+  {
+    id: "tmpl-solenoidvalve",
+    name: "Solenoid Valve Template",
+    nounId: "noun-solenoidvalve",
+    attributes: [
+      attr("ports", "Ports", true, undefined, "Dropdown", 1, ["2 WAY", "3 WAY", "5 WAY"], "primary"),
+      attr("size", "Size", true, undefined, "Text", 2, undefined, "primary", "e.g. 1/4 IN / 15MM"),
+      attr("coilVoltage", "Coil Voltage", true, "V", "Number", 3, undefined, "secondary"),
+      attr("pressureRange", "Pressure Range", false, "BAR", "Text", 4),
+      attr("action", "Action", false, undefined, "Dropdown", 5, ["DIRECT ACTING", "PILOT OPERATED"]),
+      attr("material", "Body Material", false, undefined, "Dropdown", 6, ["BRASS", "SS", "ALUMINIUM"]),
+      attr("manufacturer", "Manufacturer", false, undefined, "Text", 7, undefined, "manufacturer")
+    ],
+    status: "Active"
+  },
+
+  // ---- Consumables: Welding & Abrasives ----
+  {
+    id: "tmpl-weldingwire",
+    name: "Welding Consumable Template",
+    nounId: "noun-weldingwire",
+    attributes: [
+      attr("process", "Process", true, undefined, "Dropdown", 1, ["MIG", "TIG", "FLUX CORED", "SUBMERGED ARC"], "primary"),
+      attr("awsClass", "AWS / IS Class", true, undefined, "Text", 2, undefined, "primary", "e.g. ER70S-6"),
+      attr("diameter", "Diameter", true, "MM", "Number", 3, undefined, "secondary"),
+      attr("spoolWeight", "Spool / Pack Weight", false, "KG", "Number", 4),
+      attr("material", "Material", false, undefined, "Dropdown", 5, ["MILD STEEL", "STAINLESS STEEL", "ALUMINIUM", "HARDFACING"]),
+      attr("manufacturer", "Manufacturer", false, undefined, "Text", 6, undefined, "manufacturer")
+    ],
+    status: "Active"
+  },
+  {
+    id: "tmpl-grindingwheel",
+    name: "Grinding Wheel Template",
+    nounId: "noun-grindingwheel",
+    attributes: [
+      attr("wheelType", "Wheel Type", true, undefined, "Dropdown", 1, ["DEPRESSED CENTRE", "CUT OFF", "FLAP", "STRAIGHT"], "primary"),
+      attr("diameter", "Diameter", true, "MM", "Number", 2, undefined, "primary"),
+      attr("thickness", "Thickness", true, "MM", "Number", 3, undefined, "secondary"),
+      attr("bore", "Bore", false, "MM", "Number", 4),
+      attr("grit", "Grit / Grade", false, undefined, "Text", 5),
+      attr("maxRpm", "Max RPM", false, "RPM", "Number", 6),
+      attr("manufacturer", "Manufacturer", false, undefined, "Text", 7, undefined, "manufacturer")
+    ],
+    status: "Active"
+  },
+
+  // ---- Safety / PPE ----
+  {
+    id: "tmpl-helmet",
+    name: "Safety Helmet Template",
+    nounId: "noun-helmet",
+    attributes: [
+      attr("shellMaterial", "Shell Material", true, undefined, "Dropdown", 1, ["HDPE", "ABS", "FIBERGLASS"], "primary"),
+      attr("ventilation", "Ventilation", true, undefined, "Dropdown", 2, ["VENTILATED", "NON VENTILATED"], "primary"),
+      attr("color", "Colour", false, undefined, "Dropdown", 3, ["WHITE", "YELLOW", "BLUE", "RED", "GREEN"], "secondary"),
+      attr("harness", "Harness", false, undefined, "Dropdown", 4, ["RATCHET", "PIN LOCK"]),
+      attr("standard", "Standard", false, undefined, "Text", 5, undefined, undefined, "e.g. IS 2925"),
+      attr("manufacturer", "Manufacturer", false, undefined, "Text", 6, undefined, "manufacturer")
+    ],
+    status: "Active"
+  },
+  {
+    id: "tmpl-glove",
+    name: "Safety Glove Template",
+    nounId: "noun-glove",
+    attributes: [
+      attr("gloveMaterial", "Material", true, undefined, "Dropdown", 1, ["LEATHER", "HEAT RESISTANT", "COTTON", "NITRILE", "KEVLAR"], "primary"),
+      attr("size", "Size", true, undefined, "Dropdown", 2, ["S", "M", "L", "XL"], "primary"),
+      attr("length", "Length", false, "MM", "Number", 3, undefined, "secondary"),
+      attr("application", "Application", false, undefined, "Text", 4, undefined, undefined, "e.g. FURNACE HANDLING"),
+      attr("standard", "Standard", false, undefined, "Text", 5),
+      attr("manufacturer", "Manufacturer", false, undefined, "Text", 6, undefined, "manufacturer")
+    ],
+    status: "Active"
   }
 ];
 

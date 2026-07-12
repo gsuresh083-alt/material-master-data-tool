@@ -51,6 +51,10 @@ export const generateShortDescription = (
 ) => {
   if (!noun || !modifier || !template) return "";
   const rule = settings.descriptionRule;
+  // Values already conveyed by the noun/modifier prefix are dropped so a type
+  // attribute that mirrors the modifier (e.g. modifier WORK + Roll Type WORK)
+  // is not printed twice. The attribute is still kept in the long description.
+  const prefix = new Set([noun.name.trim().toUpperCase(), modifier.name.trim().toUpperCase()]);
   const values = orderedAttributes(template, rule)
     .filter((attribute) => {
       if (!specifications[attribute.key]) return false;
@@ -59,8 +63,9 @@ export const generateShortDescription = (
       if (attribute.descriptionRole === "partNumber") return false;
       return attribute.descriptionRole === "primary" || attribute.descriptionRole === "secondary";
     })
-    .slice(0, 5)
-    .map((attribute) => formatSpecificationValue(specifications[attribute.key], rule.unitFormatting ? attribute.unit : undefined));
+    .map((attribute) => formatSpecificationValue(specifications[attribute.key], rule.unitFormatting ? attribute.unit : undefined))
+    .filter((value) => !prefix.has(value.trim().toUpperCase()))
+    .slice(0, 5);
 
   const description = [noun.name, modifier.name, ...values].filter(Boolean).join(rule.separator);
   const standardized = rule.uppercase ? standardizeText(description) : description;
