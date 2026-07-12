@@ -63,8 +63,24 @@ On first launch the app **seeds Firestore automatically** with the sample catalo
 The sidebar footer shows the active data source. All writes go through to Firestore;
 localStorage remains the offline cache. Without config, everything keeps working locally.
 
-> Security note: test-mode rules are world-readable/writable for 30 days. Add
-> Firebase Authentication + rules before putting real data in.
+### Authentication
+
+When Firebase is configured, the app requires sign-in (email/password or Google).
+Enable the providers in **Firebase Console → Authentication → Sign-in method**
+(Email/Password, and optionally Google). In pure local-storage mode there is no login.
+
+Once auth is enabled, lock Firestore down to signed-in users:
+
+```
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} {
+      allow read, write: if request.auth != null;
+    }
+  }
+}
+```
 
 ## Architecture notes for Phase 2
 

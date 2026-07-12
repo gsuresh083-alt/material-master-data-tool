@@ -21,11 +21,15 @@ export const isFirebaseConfigured = Boolean(config.apiKey && config.projectId &&
 let app: FirebaseApp | null = null;
 let db: Firestore | null = null;
 
-export function getDb(): Firestore | null {
+export function getFirebaseApp(): FirebaseApp | null {
   if (!isFirebaseConfigured) return null;
-  if (!db) {
-    app = initializeApp(config);
-    db = getFirestore(app);
-  }
+  if (!app) app = initializeApp(config);
+  return app;
+}
+
+export function getDb(): Firestore | null {
+  const instance = getFirebaseApp();
+  if (!instance) return null;
+  if (!db) db = getFirestore(instance);
   return db;
 }
