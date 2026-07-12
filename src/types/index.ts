@@ -52,6 +52,12 @@ export interface AttributeTemplate {
   status: "Active" | "Draft";
   /** UNSPSC family/class reference. "TBD" until governance confirms the code. */
   unspsc?: string;
+  /**
+   * Bumped when a shipped seed template changes shape; on load, a seed with a
+   * higher revision replaces the persisted copy so upgrades reach existing
+   * browsers. Local edits to that template are superseded by the upgrade.
+   */
+  seedRevision?: number;
 }
 
 export interface MaterialSpecification {

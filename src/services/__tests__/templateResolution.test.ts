@@ -34,42 +34,64 @@ describe("resolveTemplate", () => {
 describe("OEM Spare Template", () => {
   const template = attributeTemplates.find((t) => t.id === "tmpl-oem")!;
 
-  it("mandates equipment, model, OEM and part number", () => {
+  it("mandates item name, equipment, model, OEM and part number", () => {
     const missing = getMissingMandatoryAttributes(template, {}).map((a) => a.key);
-    expect(missing).toEqual(["equipmentName", "equipmentModel", "manufacturer", "partNumber"]);
+    expect(missing).toEqual(["itemName", "equipmentName", "equipmentModel", "manufacturer", "partNumber"]);
   });
 
-  it("generates an OEM-style description including the part number", () => {
+  it("item name is a dropdown with the curated spare list", () => {
+    const itemName = template.attributes.find((a) => a.key === "itemName")!;
+    expect(itemName.dataType).toBe("Dropdown");
+    expect(itemName.allowedValues).toContain("IMPELLER");
+    expect(itemName.allowedValues).toContain("SEAL KIT");
+    expect(itemName.allowedValues).toContain("OTHER");
+  });
+
+  it("generates an OEM-style description led by the item name", () => {
     const specs = {
-      equipmentName: "JAW CRUSHER",
-      equipmentModel: "CH440",
-      manufacturer: "SANDVIK",
+      itemName: "IMPELLER",
+      equipmentName: "SLURRY PUMP",
+      equipmentModel: "KSB LCC 150",
+      manufacturer: "KSB",
       partNumber: "452.0704-901"
     };
     const short = generateShortDescription(spare, oemMod, template, specs, defaultSettings);
-    expect(short.startsWith("SPARE, OEM")).toBe(true);
-    expect(short).toContain("JAW CRUSHER");
+    expect(short.startsWith("SPARE, OEM, IMPELLER")).toBe(true);
+    expect(short).toContain("SLURRY PUMP");
     expect(short).toContain("452.0704-901");
     const long = generateLongDescription(spare, oemMod, template, specs, defaultSettings);
-    expect(long).toContain("NOUN: SPARE; MODIFIER: OEM");
+    expect(long).toContain("NOUN: SPARE; MODIFIER: OEM; ITEM NAME: IMPELLER");
     expect(long).toContain("MFR");
-    expect(long).toContain("SANDVIK");
+    expect(long).toContain("KSB");
   });
 });
 
 describe("As Per Drawing Template", () => {
   const template = attributeTemplates.find((t) => t.id === "tmpl-apd")!;
 
-  it("mandates drawing number and revision", () => {
+  it("mandates item name, drawing number and revision", () => {
     const missing = getMissingMandatoryAttributes(template, {}).map((a) => a.key);
-    expect(missing).toEqual(["drawingNumber", "revision"]);
+    expect(missing).toEqual(["itemName", "drawingNumber", "revision"]);
   });
 
-  it("generates a drawing-led description", () => {
-    const specs = { drawingNumber: "DRG-4521-A", revision: "R3", itemNumber: "POS 12", materialOfConstruction: "EN19" };
+  it("item name is a dropdown sharing the curated spare list", () => {
+    const itemName = template.attributes.find((a) => a.key === "itemName")!;
+    expect(itemName.dataType).toBe("Dropdown");
+    expect(itemName.allowedValues).toContain("WEAR PLATE");
+  });
+
+  it("generates a drawing-led description starting with the item name", () => {
+    const specs = {
+      itemName: "GEAR",
+      drawingNumber: "DRG-4521-A",
+      revision: "R3",
+      itemNumber: "POS 12",
+      materialOfConstruction: "EN19"
+    };
     const short = generateShortDescription(spare, apdMod, template, specs, defaultSettings);
-    expect(short.startsWith("SPARE, AS PER DRAWING, DRG-4521-A")).toBe(true);
+    expect(short.startsWith("SPARE, AS PER DRAWING, GEAR, DRG-4521-A")).toBe(true);
     const long = generateLongDescription(spare, apdMod, template, specs, defaultSettings);
+    expect(long).toContain("ITEM NAME: GEAR");
     expect(long).toContain("DRAWING NO: DRG-4521-A");
     expect(long).toContain("DRAWING REVISION: R3");
   });

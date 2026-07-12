@@ -69,10 +69,20 @@ const AppContext = createContext<AppContextValue | null>(null);
  * User edits win (persisted entry kept); brand-new seed ids are appended so
  * catalogue growth reaches existing installations.
  */
-const mergeWithSeeds = <T extends { id: string }>(persisted: T[] | undefined, seeds: T[]): T[] => {
+const mergeWithSeeds = <T extends { id: string; seedRevision?: number }>(
+  persisted: T[] | undefined,
+  seeds: T[]
+): T[] => {
   if (!persisted) return seeds;
-  const known = new Set(persisted.map((row) => row.id));
-  return [...persisted, ...seeds.filter((row) => !known.has(row.id))];
+  const seedById = new Map(seeds.map((row) => [row.id, row]));
+  // A seed shipped with a higher revision supersedes the persisted copy
+  // (schema upgrade); otherwise the persisted row (user edits) wins.
+  const upgraded = persisted.map((row) => {
+    const seed = seedById.get(row.id);
+    return seed && (seed.seedRevision ?? 0) > (row.seedRevision ?? 0) ? seed : row;
+  });
+  const known = new Set(upgraded.map((row) => row.id));
+  return [...upgraded, ...seeds.filter((row) => !known.has(row.id))];
 };
 
 export function AppProvider({ children }: { children: ReactNode }) {
