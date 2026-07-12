@@ -1,9 +1,11 @@
-import { useMemo, useState } from "react";
-import { ClipboardList, Plus, Trash2, ChevronUp, ChevronDown, Eye } from "lucide-react";
+import { useMemo, useRef, useState } from "react";
+import { ClipboardList, Plus, Trash2, ChevronUp, ChevronDown, Eye, Download, Upload } from "lucide-react";
 import { useApp } from "../store/AppStore";
 import { useAuth } from "../store/AuthStore";
 import type { Attribute, AttributeDataType, AttributeTemplate } from "../types";
 import { generateShortDescription, generateLongDescription } from "../services/descriptionEngine";
+import { exportTemplatesToExcel, importTemplatesFromExcel } from "../services/templateExcel";
+import type { ParsedTemplates } from "../services/templateSheet";
 import { Card, CardBody, CardHeader } from "../components/ui/Card";
 import { Button, Field, Input, Select } from "../components/ui/controls";
 import { Badge } from "../components/ui/Badge";
@@ -23,6 +25,9 @@ export function TemplateManager() {
   const [showNew, setShowNew] = useState(false);
   const [newName, setNewName] = useState("");
   const [newNounId, setNewNounId] = useState(nouns[0]?.id ?? "");
+  const [importResult, setImportResult] = useState<ParsedTemplates | null>(null);
+  const [busy, setBusy] = useState(false);
+  const fileInput = useRef<HTMLInputElement>(null);
 
   const template = draft ?? templates.find((t) => t.id === selectedId) ?? templates[0];
   const dirty = Boolean(draft);
@@ -103,6 +108,46 @@ export function TemplateManager() {
     pushToast({ title: "Template created", body: "Add attributes below, then save.", tone: "success" });
   };
 
+  const exportExcel = async () => {
+    setBusy(true);
+    try {
+      await exportTemplatesToExcel(templates, nouns, modifiers);
+      pushToast({ title: "Templates exported", body: `${templates.length} templates written to Material-Templates.xlsx`, tone: "success" });
+    } catch (error) {
+      console.error(error);
+      pushToast({ title: "Export failed", tone: "danger" });
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const onFilePicked = async (file: File) => {
+    setBusy(true);
+    try {
+      const result = await importTemplatesFromExcel(file, nouns, modifiers, templates);
+      setImportResult(result);
+    } catch (error) {
+      console.error(error);
+      pushToast({ title: "Could not read file", body: "Ensure it is an .xlsx exported from this tool.", tone: "danger" });
+    } finally {
+      setBusy(false);
+      if (fileInput.current) fileInput.current.value = "";
+    }
+  };
+
+  const applyImport = () => {
+    if (!importResult) return;
+    importResult.templates.forEach(saveTemplate);
+    pushToast({
+      title: "Templates imported",
+      body: `${importResult.created} created, ${importResult.updated} updated`,
+      tone: "success"
+    });
+    if (importResult.templates[0]) setSelectedId(importResult.templates[0].id);
+    setImportResult(null);
+    setDraft(null);
+  };
+
   // Preview description with sample values
   const previewData = useMemo(() => {
     if (!template) return { short: "", long: "" };
@@ -133,11 +178,31 @@ export function TemplateManager() {
           title="Attribute Template Manager"
           subtitle="Define which technical attributes each material family captures"
           action={
-            canGovern && (
-              <Button onClick={() => setShowNew(true)}>
-                <Plus className="h-4 w-4" /> New Template
+            <div className="flex flex-wrap gap-2">
+              <Button variant="subtle" onClick={exportExcel} disabled={busy}>
+                <Download className="h-4 w-4" /> Export Excel
               </Button>
-            )
+              {canGovern && (
+                <>
+                  <Button variant="subtle" onClick={() => fileInput.current?.click()} disabled={busy}>
+                    <Upload className="h-4 w-4" /> Import Excel
+                  </Button>
+                  <Button onClick={() => setShowNew(true)}>
+                    <Plus className="h-4 w-4" /> New Template
+                  </Button>
+                </>
+              )}
+              <input
+                ref={fileInput}
+                type="file"
+                accept=".xlsx,.xls"
+                className="hidden"
+                onChange={(e) => {
+                  const file = e.target.files?.[0];
+                  if (file) void onFilePicked(file);
+                }}
+              />
+            </div>
           }
         />
         <CardBody className="flex flex-col gap-3 sm:flex-row sm:items-end">
@@ -378,6 +443,71 @@ export function TemplateManager() {
             </Select>
           </Field>
         </div>
+      </Modal>
+
+      {/* IMPORT PREVIEW */}
+      <Modal
+        open={Boolean(importResult)}
+        onClose={() => setImportResult(null)}
+        title="Import Templates from Excel"
+        subtitle="Review before applying — nothing is saved until you confirm"
+        size="lg"
+        footer={
+          <>
+            <Button variant="ghost" onClick={() => setImportResult(null)}>
+              Cancel
+            </Button>
+            <Button onClick={applyImport} disabled={!importResult || importResult.errors.length > 0 || importResult.templates.length === 0}>
+              Apply {importResult ? importResult.templates.length : 0} Templates
+            </Button>
+          </>
+        }
+      >
+        {importResult && (
+          <div className="space-y-4">
+            <div className="flex flex-wrap gap-2">
+              <Badge tone="success">{importResult.created} new</Badge>
+              <Badge tone="info">{importResult.updated} updated</Badge>
+              {importResult.errors.length > 0 && <Badge tone="danger">{importResult.errors.length} errors</Badge>}
+            </div>
+
+            {importResult.errors.length > 0 ? (
+              <div className="rounded-lg bg-red-50 p-3 ring-1 ring-red-200">
+                <p className="mb-1 text-xs font-semibold text-red-700">Fix these in the spreadsheet and re-import — no changes were applied:</p>
+                <ul className="max-h-48 space-y-1 overflow-y-auto text-xs text-red-700">
+                  {importResult.errors.map((e, i) => (
+                    <li key={i}>• {e}</li>
+                  ))}
+                </ul>
+              </div>
+            ) : (
+              <div className="max-h-64 overflow-y-auto rounded-lg border border-steel-100">
+                <table className="w-full text-xs">
+                  <thead>
+                    <tr className="border-b border-steel-100 text-left text-steel-500">
+                      <th className="px-3 py-1.5 font-semibold">Template</th>
+                      <th className="px-3 py-1.5 font-semibold">Noun</th>
+                      <th className="px-3 py-1.5 font-semibold">Attributes</th>
+                      <th className="px-3 py-1.5 font-semibold">Status</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {importResult.templates.map((t) => (
+                      <tr key={t.id} className="border-b border-steel-50">
+                        <td className="px-3 py-1.5 font-medium text-ink-900">{t.name}</td>
+                        <td className="px-3 py-1.5 text-steel-500">{nouns.find((n) => n.id === t.nounId)?.name ?? "—"}</td>
+                        <td className="px-3 py-1.5 text-steel-500">{t.attributes.length}</td>
+                        <td className="px-3 py-1.5">
+                          <Badge tone={t.status === "Draft" ? "warning" : "success"}>{t.status}</Badge>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
+          </div>
+        )}
       </Modal>
     </div>
   );

@@ -82,6 +82,41 @@ service cloud.firestore {
 }
 ```
 
+## Templates in Excel
+
+Attribute templates round-trip through Excel so governance teams can maintain
+them offline and bulk-load changes.
+
+- **Export**: Attribute Templates → **Export Excel** downloads `Material-Templates.xlsx`
+  (one row per attribute; a *Reference* sheet lists valid noun and modifier names).
+- **Edit** the `Templates` sheet in Excel — add rows for new attributes or new
+  templates, change mandatory flags, units, allowed values, description roles, etc.
+- **Import**: Attribute Templates → **Import Excel** parses the file and shows a
+  validation preview. Nothing is saved until you confirm; blocking errors (unknown
+  noun, dropdown without allowed values, no mandatory attribute) must be fixed first.
+
+Column reference (sheet `Templates`):
+
+| Column | Meaning |
+|---|---|
+| Template ID | Blank = create new; existing id = update that template |
+| Template Name | Display name (required) |
+| Noun | Must match an existing noun name exactly |
+| Modifiers | Optional `\|`-separated modifier names for modifier-specific templates |
+| UNSPSC | UNSPSC code or `TBD` |
+| Status | `Active` or `Draft` |
+| Attr Seq | Attribute order |
+| Attribute Label / Key | Field label and its data key |
+| Data Type | Text / Number / Dropdown / Boolean / Date |
+| Unit | e.g. MM, KW (optional) |
+| Mandatory | Yes / No |
+| Allowed Values | `\|`-separated list (required for Dropdown) |
+| Description Role | primary / secondary / manufacturer / model / partNumber / blank |
+| Help Text | Field tooltip |
+
+A ready-made export of all current templates lives at
+[`docs/Material-Templates.xlsx`](docs/Material-Templates.xlsx).
+
 ## Architecture notes for Phase 2
 
 - All domain types live in `src/types/index.ts` and map 1:1 to future database tables.
