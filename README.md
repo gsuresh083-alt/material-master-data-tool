@@ -1,0 +1,59 @@
+# Material Master Data Creation Tool
+
+Phase 1 — a fully functional frontend application for creating standardized industrial material
+master records using noun–modifier classification, attribute-based specification capture,
+rule-based description generation, and weighted duplicate detection.
+
+Built for MRO procurement across integrated steel plants, mining, pellet plants, power plants,
+rolling mills, refractory plants, and heavy engineering.
+
+## Stack
+
+- React 19 + TypeScript (strict)
+- Vite 6
+- Tailwind CSS 3
+- lucide-react icons
+- No backend — all persistence via browser localStorage (versioned key `mmdt.state.v2`)
+
+## Run
+
+```bash
+npm install
+npm run dev        # http://127.0.0.1:5173
+npm run build      # type-check + production build
+npm test           # engine unit tests (Vitest)
+```
+
+## Modules
+
+| Module | What it does |
+|---|---|
+| Dashboard | KPI cards, category/industry/noun charts, monthly trend, recent records |
+| Create Material | 7-step wizard: raw input → analyze → search existing → category → noun → modifier → specifications → review & submit |
+| Material Search | Similarity-ranked catalogue search with detail view |
+| Duplicate Check | Ad-hoc weighted scoring + catalogue duplicate watchlist + side-by-side comparison |
+| Noun–Modifier Library | Add/edit nouns, add modifiers, map modifiers to nouns, assign templates |
+| Attribute Templates | Create templates, add/remove/reorder attributes, mandatory/optional, data types, allowed values, description preview |
+| Material Catalogue | 120+ records, global search, filters, sorting, pagination, column picker, CSV export |
+| Data Quality | Quality score gauge, dimension bars, rule-generated issue table |
+| Settings | Description rules (separator, length, sequence, uppercase, units), material code format, standardization dictionary, data reset |
+
+## Core engines (`src/services/`)
+
+- **parser.ts** — rule-based extraction of noun, modifier, manufacturer, model, part number, size, material, standard, rating from raw plant descriptions
+- **descriptionEngine.ts** — generates `NOUN, MODIFIER, ATTR…` short and `NOUN: X; MODIFIER: Y; …` long descriptions from configurable rules
+- **standardizationEngine.ts** — uppercase, special-character/whitespace cleanup, unit & abbreviation dictionary (MM, KW, SS, OD…), Jaccard + Levenshtein similarity
+- **duplicateDetection.ts** — weighted scoring: part number 40, manufacturer+model 25, noun+modifier 15, attributes 15, description 5; classified at 90/75/50 thresholds
+- **dataQuality.ts** — rule-driven issue detection and quality metrics
+- **materialCode.ts** — configurable MAT-000001 or category-prefix (MEC-/ELE-/INS-) codes
+- **storage.ts** — versioned localStorage persistence (swap for a REST client in Phase 2)
+
+## Architecture notes for Phase 2
+
+- All domain types live in `src/types/index.ts` and map 1:1 to future database tables.
+- Engines are pure functions with no UI or storage dependencies — reusable server-side.
+- `src/store/AppStore.tsx` is the single mutation surface; replacing localStorage with an API
+  client touches only `services/storage.ts`.
+- Planned: authentication, roles, approval workflow (the `RecordStatus` type already
+  anticipates it), database, AI-based description analysis, bulk Excel upload, ERP /
+  Microsoft Dynamics integration, audit trail.
