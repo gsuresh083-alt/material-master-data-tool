@@ -233,6 +233,10 @@ export function rowsToTemplates(
       if (dataType === "Dropdown" && allowedValues.length === 0) {
         errors.push(`Template "${label}": dropdown "${attrLabel}" has no Allowed Values.`);
       }
+      const unit = cell(row, "Unit") || undefined;
+      if (dataType === "Number" && !unit) {
+        errors.push(`Template "${label}": number attribute "${attrLabel}" has no Unit — use NOS for a plain count.`);
+      }
       const roleRaw = cell(row, "Description Role").toLowerCase();
       const descriptionRole = ROLES.find((r) => r.toLowerCase() === roleRaw) as Attribute["descriptionRole"] | undefined;
       const sequence = Number(cell(row, "Attr Seq")) || attributes.length + 1;
@@ -242,7 +246,7 @@ export function rowsToTemplates(
         key: attrKey,
         label: attrLabel,
         mandatory: isYes(cell(row, "Mandatory")),
-        unit: cell(row, "Unit") || undefined,
+        unit,
         dataType,
         allowedValues: allowedValues.length ? allowedValues : undefined,
         sequence,

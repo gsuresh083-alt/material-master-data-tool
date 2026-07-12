@@ -151,6 +151,29 @@ describe("rowsToTemplates validation & auto-create", () => {
     expect(result.newNouns[0].categoryId).toBe("cat-elect");
   });
 
+  it("errors when a Number attribute has no unit", () => {
+    const result = rowsToTemplates(
+      [baseRow({ "Data Type": "Number", Unit: "" })],
+      nouns,
+      modifiers,
+      attributeTemplates,
+      categories
+    );
+    expect(result.errors.join(" ")).toMatch(/no Unit/);
+  });
+
+  it("accepts NOS as a valid unit for a count attribute", () => {
+    const result = rowsToTemplates(
+      [baseRow({ "Data Type": "Number", Unit: "NOS", "Attribute Label": "Number of Poles" })],
+      nouns,
+      modifiers,
+      attributeTemplates,
+      categories
+    );
+    expect(result.errors).toEqual([]);
+    expect(result.templates[0].attributes[0].unit).toBe("NOS");
+  });
+
   it("still errors when a dropdown has no allowed values", () => {
     const result = rowsToTemplates(
       [baseRow({ "Data Type": "Dropdown", "Allowed Values": "" })],

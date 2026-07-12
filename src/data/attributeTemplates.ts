@@ -399,7 +399,7 @@ export const attributeTemplates: AttributeTemplate[] = [
       attr("section", "Section / Profile", true, undefined, "Text", 1, undefined, "primary"),
       attr("length", "Length", true, "MM", "Number", 2, undefined, "primary"),
       attr("width", "Width", false, "MM", "Number", 3, undefined, "secondary"),
-      attr("plies", "Plies", false, undefined, "Number", 4),
+      attr("plies", "Plies", false, "NOS", "Number", 4),
       attr("material", "Material", false, undefined, "Dropdown", 5, ["RUBBER", "PU", "NEOPRENE"]),
       attr("manufacturer", "Manufacturer", false, undefined, "Text", 6, undefined, "manufacturer"),
       attr("model", "Model Number", false, undefined, "Text", 7, undefined, "model"),
@@ -428,7 +428,7 @@ export const attributeTemplates: AttributeTemplate[] = [
     nounId: "noun-sprocket",
     unspsc: "TBD",
     attributes: [
-      attr("teeth", "Number of Teeth", true, undefined, "Number", 1, undefined, "primary"),
+      attr("teeth", "Number of Teeth", true, "NOS", "Number", 1, undefined, "primary"),
       attr("pitch", "Chain Pitch", true, "MM", "Number", 2, undefined, "primary"),
       attr("boreDiameter", "Bore Diameter", false, "MM", "Number", 3, undefined, "secondary"),
       attr("material", "Material", false, undefined, "Dropdown", 4, ["EN8", "EN19", "CAST IRON"]),
@@ -560,7 +560,7 @@ export const attributeTemplates: AttributeTemplate[] = [
       attr("dimensions", "Dimensions", true, "MM", "Text", 2, undefined, "primary"),
       attr("aluminaContent", "Alumina Content", false, "%", "Number", 3, undefined, "secondary"),
       attr("serviceTemp", "Max Service Temperature", false, undefined, "Text", 4, undefined, "secondary"),
-      attr("density", "Bulk Density", false, undefined, "Number", 5),
+      attr("density", "Bulk Density", false, "G/CM3", "Number", 5),
       attr("manufacturer", "Manufacturer", false, undefined, "Text", 6, undefined, "manufacturer")
     ],
     status: "Draft"
@@ -1116,7 +1116,7 @@ export const attributeTemplates: AttributeTemplate[] = [
       attr("panelType", "Panel Type", true, undefined, "Dropdown", 1, ["MCC", "PCC", "PDB", "LDB", "CONTROL", "PLC"], undefined, "Modifier already states the panel type; captured here for filtering"),
       attr("ratedVoltage", "Rated Voltage", true, "V", "Number", 2, undefined, "primary"),
       attr("ratedCurrent", "Rated Current", true, "A", "Number", 3, undefined, "primary"),
-      attr("numberOfFeeders", "Number of Feeders", false, undefined, "Number", 4, undefined, "secondary"),
+      attr("numberOfFeeders", "Number of Feeders", false, "NOS", "Number", 4, undefined, "secondary"),
       attr("mounting", "Mounting", false, undefined, "Dropdown", 5, ["FLOOR", "WALL", "FREE STANDING"]),
       attr("ipRating", "IP / Protection", false, undefined, "Text", 6),
       attr("drawingNumber", "Drawing / GA Number", false, undefined, "Text", 7),
@@ -1162,7 +1162,7 @@ export const attributeTemplates: AttributeTemplate[] = [
       attr("bankType", "Bank Type", true, undefined, "Dropdown", 1, ["FIXED", "AUTOMATIC"], undefined, "Modifier already states bank type"),
       attr("ratedKvar", "Rated Reactive Power", true, "KVAR", "Number", 2, undefined, "primary"),
       attr("ratedVoltage", "Rated Voltage", true, "V", "Number", 3, undefined, "primary"),
-      attr("numberOfSteps", "Number of Steps", false, undefined, "Number", 4, undefined, "secondary"),
+      attr("numberOfSteps", "Number of Steps", false, "NOS", "Number", 4, undefined, "secondary"),
       attr("connection", "Connection", false, undefined, "Dropdown", 5, ["STAR", "DELTA"]),
       attr("manufacturer", "Manufacturer", false, undefined, "Text", 6, undefined, "manufacturer")
     ],
@@ -1313,7 +1313,7 @@ export const attributeTemplates: AttributeTemplate[] = [
       attr("construction", "Construction", true, undefined, "Dropdown", 1, ["STANDARD", "INSULATED"], undefined, "Modifier already states construction"),
       attr("boreDiameter", "Bore Diameter", true, "MM", "Number", 2, undefined, "primary"),
       attr("outsideDiameter", "Outside Diameter", true, "MM", "Number", 3, undefined, "primary"),
-      attr("numberOfRings", "Number of Rings", false, undefined, "Number", 4, undefined, "secondary"),
+      attr("numberOfRings", "Number of Rings", false, "NOS", "Number", 4, undefined, "secondary"),
       attr("manufacturer", "Manufacturer", false, undefined, "Text", 5, undefined, "manufacturer"),
       attr("partNumber", "Part Number", false, undefined, "Text", 6, undefined, "partNumber")
     ],
@@ -1388,7 +1388,7 @@ export const attributeTemplates: AttributeTemplate[] = [
     attributes: [
       attr("boxType", "Box Type", true, undefined, "Dropdown", 1, ["FLAMEPROOF", "WEATHERPROOF", "GI"], undefined, "Modifier already states the box type"),
       attr("dimensions", "Dimensions", true, "MM", "Text", 2, undefined, "primary", "e.g. 300 X 300 X 150"),
-      attr("numberOfTerminals", "Number of Terminals", false, undefined, "Number", 3, undefined, "secondary"),
+      attr("numberOfTerminals", "Number of Terminals", false, "NOS", "Number", 3, undefined, "secondary"),
       attr("material", "Material", false, undefined, "Dropdown", 4, ["MS", "SS304", "GI", "PC"]),
       attr("protection", "Protection", false, undefined, "Text", 5, undefined, undefined, "e.g. IP65, Ex d IIB T4"),
       attr("manufacturer", "Manufacturer", false, undefined, "Text", 6, undefined, "manufacturer")

@@ -83,6 +83,15 @@ export function TemplateManager() {
 
   const save = () => {
     if (!draft) return;
+    const missingUnit = draft.attributes.filter((a) => a.dataType === "Number" && !a.unit?.trim());
+    if (missingUnit.length > 0) {
+      pushToast({
+        title: "Unit of Measure is required for Number attributes",
+        body: `Set a unit for: ${missingUnit.map((a) => a.label).join(", ")}. Use NOS for a count with no physical unit.`,
+        tone: "danger"
+      });
+      return;
+    }
     saveTemplate(draft);
     pushToast({ title: `Template "${draft.name}" saved`, tone: "success" });
     setDraft(null);
@@ -338,7 +347,17 @@ export function TemplateManager() {
                   </td>
                   <td className="px-4 py-2">
                     {dirty ? (
-                      <Input value={a.unit ?? ""} onChange={(e) => updateAttr(a.id, { unit: e.target.value.toUpperCase() || undefined })} className="max-w-[90px]" placeholder="—" />
+                      <div>
+                        <Input
+                          value={a.unit ?? ""}
+                          onChange={(e) => updateAttr(a.id, { unit: e.target.value.toUpperCase() || undefined })}
+                          className={cn("max-w-[90px]", a.dataType === "Number" && !a.unit?.trim() && "border-red-400 focus:ring-red-400")}
+                          placeholder={a.dataType === "Number" ? "required" : "—"}
+                        />
+                        {a.dataType === "Number" && !a.unit?.trim() && (
+                          <p className="mt-0.5 text-[10px] text-red-600">Required — use NOS for a count</p>
+                        )}
+                      </div>
                     ) : (
                       <span className="text-xs text-steel-500">{a.unit ?? "—"}</span>
                     )}

@@ -64,4 +64,14 @@ describe("seed data integrity", () => {
       }
     }
   });
+
+  it("every Number-type attribute declares a unit of measure (governance rule — use NOS for counts)", () => {
+    for (const template of attributeTemplates) {
+      for (const a of template.attributes) {
+        if (a.dataType === "Number") {
+          expect(a.unit?.trim(), `${template.name}.${a.label} is a Number attribute with no unit`).toBeTruthy();
+        }
+      }
+    }
+  });
 });
