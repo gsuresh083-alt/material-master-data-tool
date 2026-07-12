@@ -146,7 +146,7 @@ export function TemplateManager() {
             >
               {templates.map((t) => (
                 <option key={t.id} value={t.id}>
-                  {t.name} ({t.attributes.length} attributes)
+                  {t.name} ({t.attributes.length} attributes){t.status === "Draft" ? " — DRAFT" : ""}
                 </option>
               ))}
             </Select>
@@ -176,13 +176,36 @@ export function TemplateManager() {
           title={template.name}
           subtitle={`Noun: ${nouns.find((n) => n.id === template.nounId)?.name ?? "—"} · ${sortedAttrs.length} attributes · ${sortedAttrs.filter((a) => a.mandatory).length} mandatory`}
           action={
-            dirty && (
-              <Button variant="subtle" onClick={addAttr}>
-                <Plus className="h-4 w-4" /> Add Attribute
-              </Button>
-            )
+            <div className="flex items-center gap-2">
+              {template.unspsc && (
+                <Badge tone={template.unspsc === "TBD" ? "warning" : "info"}>UNSPSC: {template.unspsc}</Badge>
+              )}
+              <Badge tone={template.status === "Draft" ? "warning" : "success"}>{template.status}</Badge>
+              {dirty && (
+                <>
+                  <Button variant="subtle" onClick={() => mutate((t) => { t.status = t.status === "Draft" ? "Active" : "Draft"; })}>
+                    Mark {template.status === "Draft" ? "Active" : "Draft"}
+                  </Button>
+                  <Button variant="subtle" onClick={addAttr}>
+                    <Plus className="h-4 w-4" /> Add Attribute
+                  </Button>
+                </>
+              )}
+            </div>
           }
         />
+        {dirty && (
+          <div className="border-b border-steel-100 px-5 py-3">
+            <Field label="UNSPSC Code" hint="TBD until confirmed by data governance">
+              <Input
+                className="max-w-xs"
+                value={template.unspsc ?? ""}
+                placeholder="e.g. 31161800 or TBD"
+                onChange={(e) => mutate((t) => { t.unspsc = e.target.value.trim().toUpperCase() || undefined; })}
+              />
+            </Field>
+          </div>
+        )}
         <div className="overflow-x-auto">
           <table className="w-full min-w-[960px] text-sm">
             <thead>

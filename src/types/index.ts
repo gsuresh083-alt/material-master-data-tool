@@ -50,6 +50,8 @@ export interface AttributeTemplate {
   modifierIds?: string[];
   attributes: Attribute[];
   status: "Active" | "Draft";
+  /** UNSPSC family/class reference. "TBD" until governance confirms the code. */
+  unspsc?: string;
 }
 
 export interface MaterialSpecification {

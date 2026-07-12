@@ -64,13 +64,24 @@ interface AppContextValue {
 
 const AppContext = createContext<AppContextValue | null>(null);
 
+/**
+ * Union persisted rows with seed rows added in later releases.
+ * User edits win (persisted entry kept); brand-new seed ids are appended so
+ * catalogue growth reaches existing installations.
+ */
+const mergeWithSeeds = <T extends { id: string }>(persisted: T[] | undefined, seeds: T[]): T[] => {
+  if (!persisted) return seeds;
+  const known = new Set(persisted.map((row) => row.id));
+  return [...persisted, ...seeds.filter((row) => !known.has(row.id))];
+};
+
 export function AppProvider({ children }: { children: ReactNode }) {
   const persisted = loadState();
 
   const [materials, setMaterials] = useState<Material[]>(persisted?.materials ?? mockMaterials);
-  const [nouns, setNouns] = useState<Noun[]>(persisted?.nouns ?? seedNouns);
-  const [modifiers, setModifiers] = useState<Modifier[]>(persisted?.modifiers ?? seedModifiers);
-  const [templates, setTemplates] = useState<AttributeTemplate[]>(persisted?.templates ?? seedTemplates);
+  const [nouns, setNouns] = useState<Noun[]>(() => mergeWithSeeds(persisted?.nouns, seedNouns));
+  const [modifiers, setModifiers] = useState<Modifier[]>(() => mergeWithSeeds(persisted?.modifiers, seedModifiers));
+  const [templates, setTemplates] = useState<AttributeTemplate[]>(() => mergeWithSeeds(persisted?.templates, seedTemplates));
   const [settings, setSettings] = useState<AppSettings>(persisted?.settings ?? defaultSettings);
   const [toasts, setToasts] = useState<ToastMessage[]>([]);
 

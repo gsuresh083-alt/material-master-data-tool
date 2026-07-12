@@ -39,7 +39,37 @@ export const modifiers: Modifier[] = [
   { id: "mod-ptfe", name: "PTFE", definition: "PTFE construction.", status: "Active" },
   { id: "mod-worm", name: "WORM", definition: "Worm gear reduction geometry.", status: "Active" },
   { id: "mod-planetary", name: "PLANETARY", definition: "Planetary / epicyclic gear arrangement.", status: "Active" },
-  { id: "mod-spiral", name: "SPIRAL", definition: "Spiral bevel geometry.", status: "Active" }
+  { id: "mod-spiral", name: "SPIRAL", definition: "Spiral bevel geometry.", status: "Active" },
+  // --- Modifiers for the UNSPSC draft template families ---
+  { id: "mod-plain", name: "PLAIN", definition: "Plain / flat form without spring action.", status: "Active" },
+  { id: "mod-spring", name: "SPRING", definition: "Spring-action locking form.", status: "Active" },
+  { id: "mod-v", name: "V", definition: "V-section power transmission profile.", status: "Active" },
+  { id: "mod-timing", name: "TIMING", definition: "Toothed synchronous drive profile.", status: "Active" },
+  { id: "mod-conveyor", name: "CONVEYOR", definition: "Bulk material conveying service.", status: "Active" },
+  { id: "mod-leaf", name: "LEAF", definition: "Leaf chain construction for lifting.", status: "Active" },
+  { id: "mod-simplex", name: "SIMPLEX", definition: "Single strand construction.", status: "Active" },
+  { id: "mod-duplex", name: "DUPLEX", definition: "Double strand construction.", status: "Active" },
+  { id: "mod-triplex", name: "TRIPLEX", definition: "Triple strand construction.", status: "Active" },
+  { id: "mod-mcb", name: "MCB", definition: "Miniature circuit breaker.", status: "Active" },
+  { id: "mod-mccb", name: "MCCB", definition: "Moulded case circuit breaker.", status: "Active" },
+  { id: "mod-acb", name: "ACB", definition: "Air circuit breaker.", status: "Active" },
+  { id: "mod-vcb", name: "VCB", definition: "Vacuum circuit breaker.", status: "Active" },
+  { id: "mod-hrc", name: "HRC", definition: "High rupturing capacity fuse link.", status: "Active" },
+  { id: "mod-cartridge", name: "CARTRIDGE", definition: "Cartridge form factor.", status: "Active" },
+  { id: "mod-led", name: "LED", definition: "Light emitting diode source.", status: "Active" },
+  { id: "mod-flameproof", name: "FLAMEPROOF", definition: "Flameproof / explosion-protected enclosure.", status: "Active" },
+  { id: "mod-lithium", name: "LITHIUM", definition: "Lithium soap thickened.", status: "Active" },
+  { id: "mod-calcium", name: "CALCIUM", definition: "Calcium soap thickened.", status: "Active" },
+  { id: "mod-ep", name: "EP", definition: "Extreme pressure additive package.", status: "Active" },
+  { id: "mod-ms", name: "MS", definition: "Mild steel construction.", status: "Active" },
+  { id: "mod-fireclay", name: "FIRECLAY", definition: "Fireclay refractory composition.", status: "Active" },
+  { id: "mod-alumina", name: "HIGH ALUMINA", definition: "High alumina refractory composition.", status: "Active" },
+  { id: "mod-magnesia", name: "MAGNESIA", definition: "Magnesia basic refractory composition.", status: "Active" },
+  { id: "mod-manganese", name: "MANGANESE", definition: "Austenitic manganese steel wear grade.", status: "Active" },
+  { id: "mod-ceramic", name: "CERAMIC", definition: "Ceramic wear-resistant construction.", status: "Active" },
+  { id: "mod-nbr", name: "NBR", definition: "Nitrile rubber elastomer.", status: "Active" },
+  { id: "mod-viton", name: "VITON", definition: "Fluoroelastomer (FKM) construction.", status: "Active" },
+  { id: "mod-silicone", name: "SILICONE", definition: "Silicone elastomer construction.", status: "Active" }
 ];
 
 export const nouns: Noun[] = [
@@ -212,6 +242,133 @@ export const nouns: Noun[] = [
     categoryId: "cat-power",
     modifierIds: ["mod-flexible", "mod-gear", "mod-mechanical"],
     attributeTemplateId: "tmpl-coupling",
+    status: "Active"
+  },
+  // --- Nouns for the UNSPSC draft template families (templates in Draft status) ---
+  {
+    id: "noun-washer",
+    name: "WASHER",
+    definition: "Annular fastener component distributing load or locking a joint.",
+    categoryId: "cat-fasteners",
+    modifierIds: ["mod-plain", "mod-spring", "mod-ss", "mod-ms"],
+    attributeTemplateId: "tmpl-washer",
+    status: "Active"
+  },
+  {
+    id: "noun-belt",
+    name: "BELT",
+    definition: "Flexible power transmission or conveying element.",
+    categoryId: "cat-power",
+    modifierIds: ["mod-v", "mod-timing", "mod-conveyor", "mod-rubber"],
+    attributeTemplateId: "tmpl-belt",
+    status: "Active"
+  },
+  {
+    id: "noun-chain",
+    name: "CHAIN",
+    definition: "Articulated link element for power transmission or conveying.",
+    categoryId: "cat-power",
+    modifierIds: ["mod-roller", "mod-conveyor", "mod-leaf"],
+    attributeTemplateId: "tmpl-chain",
+    status: "Active"
+  },
+  {
+    id: "noun-sprocket",
+    name: "SPROCKET",
+    definition: "Toothed wheel engaging a chain for power transmission.",
+    categoryId: "cat-power",
+    modifierIds: ["mod-simplex", "mod-duplex", "mod-triplex"],
+    attributeTemplateId: "tmpl-sprocket",
+    status: "Active"
+  },
+  {
+    id: "noun-cylinder",
+    name: "CYLINDER",
+    definition: "Linear actuator producing force from hydraulic or pneumatic pressure.",
+    categoryId: "cat-hyd",
+    modifierIds: ["mod-hydraulic", "mod-pneumatic"],
+    attributeTemplateId: "tmpl-cylinder",
+    status: "Active"
+  },
+  {
+    id: "noun-breaker",
+    name: "BREAKER",
+    definition: "Circuit protection device interrupting fault currents.",
+    categoryId: "cat-elect",
+    modifierIds: ["mod-mcb", "mod-mccb", "mod-acb", "mod-vcb"],
+    attributeTemplateId: "tmpl-breaker",
+    status: "Active"
+  },
+  {
+    id: "noun-contactor",
+    name: "CONTACTOR",
+    definition: "Electrically controlled switching device for power circuits.",
+    categoryId: "cat-elect",
+    modifierIds: ["mod-ac", "mod-dc"],
+    attributeTemplateId: "tmpl-contactor",
+    status: "Active"
+  },
+  {
+    id: "noun-fuse",
+    name: "FUSE",
+    definition: "Sacrificial overcurrent protection element.",
+    categoryId: "cat-elect",
+    modifierIds: ["mod-hrc", "mod-cartridge"],
+    attributeTemplateId: "tmpl-fuse",
+    status: "Active"
+  },
+  {
+    id: "noun-lamp",
+    name: "LAMP",
+    definition: "Industrial luminaire or light source.",
+    categoryId: "cat-elect",
+    modifierIds: ["mod-led", "mod-flameproof"],
+    attributeTemplateId: "tmpl-lamp",
+    status: "Active"
+  },
+  {
+    id: "noun-grease",
+    name: "GREASE",
+    definition: "Semi-solid lubricant for bearings and machine elements.",
+    categoryId: "cat-cons",
+    modifierIds: ["mod-lithium", "mod-calcium", "mod-ep"],
+    attributeTemplateId: "tmpl-grease",
+    status: "Active"
+  },
+  {
+    id: "noun-electrode",
+    name: "ELECTRODE",
+    definition: "Welding consumable electrode.",
+    categoryId: "cat-cons",
+    modifierIds: ["mod-ms", "mod-ss"],
+    attributeTemplateId: "tmpl-electrode",
+    status: "Active"
+  },
+  {
+    id: "noun-brick",
+    name: "BRICK",
+    definition: "Refractory brick for furnace and ladle linings.",
+    categoryId: "cat-refractory",
+    modifierIds: ["mod-fireclay", "mod-alumina", "mod-magnesia"],
+    attributeTemplateId: "tmpl-brick",
+    status: "Active"
+  },
+  {
+    id: "noun-liner",
+    name: "LINER",
+    definition: "Replaceable wear protection element for chutes, mills and crushers.",
+    categoryId: "cat-mining",
+    modifierIds: ["mod-rubber", "mod-manganese", "mod-ceramic"],
+    attributeTemplateId: "tmpl-liner",
+    status: "Active"
+  },
+  {
+    id: "noun-oring",
+    name: "O-RING",
+    definition: "Toroidal elastomeric static or dynamic seal.",
+    categoryId: "cat-sealing",
+    modifierIds: ["mod-nbr", "mod-viton", "mod-silicone"],
+    attributeTemplateId: "tmpl-oring",
     status: "Active"
   }
 ];

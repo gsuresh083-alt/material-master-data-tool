@@ -304,6 +304,232 @@ export const attributeTemplates: AttributeTemplate[] = [
       attr("drawingNumber", "Drawing Number", false, undefined, "Text", 4, undefined, "secondary")
     ],
     status: "Active"
+  },
+
+  // ---------------------------------------------------------------------------
+  // UNSPSC-referenced draft templates — status "Draft" until data governance
+  // confirms the UNSPSC code ("TBD" where unverified) and the attribute set.
+  // ---------------------------------------------------------------------------
+  {
+    id: "tmpl-washer",
+    name: "Washer Technical Template",
+    nounId: "noun-washer",
+    unspsc: "31161800",
+    attributes: [
+      attr("washerType", "Washer Type", true, undefined, "Dropdown", 1, ["PLAIN", "SPRING", "TAB", "STAR"], "primary"),
+      attr("size", "Size", true, undefined, "Text", 2, undefined, "primary"),
+      attr("material", "Material", true, undefined, "Dropdown", 3, ["MS", "SS", "HT", "COPPER"], "primary"),
+      attr("thickness", "Thickness", false, "MM", "Number", 4, undefined, "secondary"),
+      attr("finish", "Finish", false, undefined, "Dropdown", 5, ["PLAIN", "ZINC", "HDG"]),
+      attr("standard", "Standard", false, undefined, "Text", 6)
+    ],
+    status: "Draft"
+  },
+  {
+    id: "tmpl-belt",
+    name: "Belt Technical Template",
+    nounId: "noun-belt",
+    unspsc: "TBD",
+    attributes: [
+      attr("section", "Section / Profile", true, undefined, "Text", 1, undefined, "primary"),
+      attr("length", "Length", true, "MM", "Number", 2, undefined, "primary"),
+      attr("width", "Width", false, "MM", "Number", 3, undefined, "secondary"),
+      attr("plies", "Plies", false, undefined, "Number", 4),
+      attr("material", "Material", false, undefined, "Dropdown", 5, ["RUBBER", "PU", "NEOPRENE"]),
+      attr("manufacturer", "Manufacturer", false, undefined, "Text", 6, undefined, "manufacturer"),
+      attr("model", "Model Number", false, undefined, "Text", 7, undefined, "model"),
+      attr("partNumber", "Part Number", false, undefined, "Text", 8, undefined, "partNumber")
+    ],
+    status: "Draft"
+  },
+  {
+    id: "tmpl-chain",
+    name: "Chain Technical Template",
+    nounId: "noun-chain",
+    unspsc: "TBD",
+    attributes: [
+      attr("pitch", "Pitch", true, "MM", "Number", 1, undefined, "primary"),
+      attr("strands", "Strands", true, undefined, "Dropdown", 2, ["SIMPLEX", "DUPLEX", "TRIPLEX"], "primary"),
+      attr("breakingLoad", "Breaking Load", false, "KN", "Number", 3, undefined, "secondary"),
+      attr("standard", "Standard", false, undefined, "Text", 4, undefined, "secondary"),
+      attr("manufacturer", "Manufacturer", false, undefined, "Text", 5, undefined, "manufacturer"),
+      attr("partNumber", "Part Number", false, undefined, "Text", 6, undefined, "partNumber")
+    ],
+    status: "Draft"
+  },
+  {
+    id: "tmpl-sprocket",
+    name: "Sprocket Technical Template",
+    nounId: "noun-sprocket",
+    unspsc: "TBD",
+    attributes: [
+      attr("teeth", "Number of Teeth", true, undefined, "Number", 1, undefined, "primary"),
+      attr("pitch", "Chain Pitch", true, "MM", "Number", 2, undefined, "primary"),
+      attr("boreDiameter", "Bore Diameter", false, "MM", "Number", 3, undefined, "secondary"),
+      attr("material", "Material", false, undefined, "Dropdown", 4, ["EN8", "EN19", "CAST IRON"]),
+      attr("hardening", "Tooth Hardening", false, undefined, "Dropdown", 5, ["INDUCTION", "CASE", "NONE"]),
+      attr("manufacturer", "Manufacturer", false, undefined, "Text", 6, undefined, "manufacturer"),
+      attr("partNumber", "Part Number", false, undefined, "Text", 7, undefined, "partNumber")
+    ],
+    status: "Draft"
+  },
+  {
+    id: "tmpl-cylinder",
+    name: "Cylinder Technical Template",
+    nounId: "noun-cylinder",
+    unspsc: "TBD",
+    attributes: [
+      attr("boreDiameter", "Bore Diameter", true, "MM", "Number", 1, undefined, "primary"),
+      attr("strokeLength", "Stroke Length", true, "MM", "Number", 2, undefined, "primary"),
+      attr("rodDiameter", "Rod Diameter", false, "MM", "Number", 3, undefined, "secondary"),
+      attr("pressureRating", "Pressure Rating", false, "BAR", "Number", 4, undefined, "secondary"),
+      attr("mounting", "Mounting", false, undefined, "Dropdown", 5, ["CLEVIS", "FLANGE", "TRUNNION", "FOOT"]),
+      attr("manufacturer", "Manufacturer", false, undefined, "Text", 6, undefined, "manufacturer"),
+      attr("model", "Model Number", false, undefined, "Text", 7, undefined, "model"),
+      attr("partNumber", "Part Number", false, undefined, "Text", 8, undefined, "partNumber")
+    ],
+    status: "Draft"
+  },
+  {
+    id: "tmpl-breaker",
+    name: "Circuit Breaker Technical Template",
+    nounId: "noun-breaker",
+    unspsc: "39121600",
+    attributes: [
+      attr("ratedCurrent", "Rated Current", true, "A", "Number", 1, undefined, "primary"),
+      attr("poles", "Poles", true, undefined, "Dropdown", 2, ["1P", "2P", "3P", "4P"], "primary"),
+      attr("breakingCapacity", "Breaking Capacity", false, "KA", "Number", 3, undefined, "secondary"),
+      attr("voltage", "Rated Voltage", false, "V", "Number", 4, undefined, "secondary"),
+      attr("tripCurve", "Trip Curve", false, undefined, "Dropdown", 5, ["B", "C", "D"]),
+      attr("manufacturer", "Manufacturer", false, undefined, "Text", 6, undefined, "manufacturer"),
+      attr("model", "Model Number", false, undefined, "Text", 7, undefined, "model"),
+      attr("partNumber", "Part Number", false, undefined, "Text", 8, undefined, "partNumber")
+    ],
+    status: "Draft"
+  },
+  {
+    id: "tmpl-contactor",
+    name: "Contactor Technical Template",
+    nounId: "noun-contactor",
+    unspsc: "39121500",
+    attributes: [
+      attr("ratedCurrent", "Rated Current", true, "A", "Number", 1, undefined, "primary"),
+      attr("coilVoltage", "Coil Voltage", true, "V", "Number", 2, undefined, "primary"),
+      attr("poles", "Poles", false, undefined, "Dropdown", 3, ["3P", "4P"], "secondary"),
+      attr("duty", "Utilisation Category", false, undefined, "Dropdown", 4, ["AC1", "AC3", "AC4", "DC1"]),
+      attr("auxContacts", "Auxiliary Contacts", false, undefined, "Text", 5),
+      attr("manufacturer", "Manufacturer", false, undefined, "Text", 6, undefined, "manufacturer"),
+      attr("model", "Model Number", false, undefined, "Text", 7, undefined, "model"),
+      attr("partNumber", "Part Number", false, undefined, "Text", 8, undefined, "partNumber")
+    ],
+    status: "Draft"
+  },
+  {
+    id: "tmpl-fuse",
+    name: "Fuse Technical Template",
+    nounId: "noun-fuse",
+    unspsc: "39121600",
+    attributes: [
+      attr("ratedCurrent", "Rated Current", true, "A", "Number", 1, undefined, "primary"),
+      attr("voltage", "Rated Voltage", false, "V", "Number", 2, undefined, "primary"),
+      attr("breakingCapacity", "Breaking Capacity", false, "KA", "Number", 3, undefined, "secondary"),
+      attr("size", "Fuse Size / Reference", false, undefined, "Text", 4, undefined, "secondary"),
+      attr("manufacturer", "Manufacturer", false, undefined, "Text", 5, undefined, "manufacturer"),
+      attr("partNumber", "Part Number", false, undefined, "Text", 6, undefined, "partNumber")
+    ],
+    status: "Draft"
+  },
+  {
+    id: "tmpl-lamp",
+    name: "Lamp / Luminaire Technical Template",
+    nounId: "noun-lamp",
+    unspsc: "39101600",
+    attributes: [
+      attr("wattage", "Wattage", true, "W", "Number", 1, undefined, "primary"),
+      attr("voltage", "Voltage", false, "V", "Number", 2, undefined, "primary"),
+      attr("baseType", "Base / Cap Type", false, undefined, "Text", 3, undefined, "secondary"),
+      attr("lumen", "Luminous Flux", false, "LM", "Number", 4),
+      attr("protection", "Protection", false, undefined, "Dropdown", 5, ["IP54", "IP65", "IP66", "FLAMEPROOF"]),
+      attr("manufacturer", "Manufacturer", false, undefined, "Text", 6, undefined, "manufacturer"),
+      attr("model", "Model Number", false, undefined, "Text", 7, undefined, "model")
+    ],
+    status: "Draft"
+  },
+  {
+    id: "tmpl-grease",
+    name: "Grease Technical Template",
+    nounId: "noun-grease",
+    unspsc: "15121500",
+    attributes: [
+      attr("nlgiGrade", "NLGI Grade", true, undefined, "Dropdown", 1, ["0", "1", "2", "3"], "primary"),
+      attr("baseOil", "Base Oil", false, undefined, "Dropdown", 2, ["MINERAL", "SYNTHETIC", "SEMI-SYNTHETIC"], "primary"),
+      attr("temperatureRange", "Temperature Range", false, undefined, "Text", 3, undefined, "secondary"),
+      attr("packSize", "Pack Size", false, undefined, "Text", 4, undefined, "secondary"),
+      attr("manufacturer", "Manufacturer", false, undefined, "Text", 5, undefined, "manufacturer"),
+      attr("model", "Brand / Grade Name", false, undefined, "Text", 6, undefined, "model")
+    ],
+    status: "Draft"
+  },
+  {
+    id: "tmpl-electrode",
+    name: "Welding Electrode Technical Template",
+    nounId: "noun-electrode",
+    unspsc: "TBD",
+    attributes: [
+      attr("awsClass", "AWS / IS Class", true, undefined, "Text", 1, undefined, "primary"),
+      attr("diameter", "Diameter", true, "MM", "Number", 2, undefined, "primary"),
+      attr("length", "Length", false, "MM", "Number", 3, undefined, "secondary"),
+      attr("current", "Current Range", false, "A", "Text", 4),
+      attr("manufacturer", "Manufacturer", false, undefined, "Text", 5, undefined, "manufacturer"),
+      attr("partNumber", "Part Number", false, undefined, "Text", 6, undefined, "partNumber")
+    ],
+    status: "Draft"
+  },
+  {
+    id: "tmpl-brick",
+    name: "Refractory Brick Technical Template",
+    nounId: "noun-brick",
+    unspsc: "TBD",
+    attributes: [
+      attr("composition", "Composition Grade", true, undefined, "Text", 1, undefined, "primary"),
+      attr("dimensions", "Dimensions", true, "MM", "Text", 2, undefined, "primary"),
+      attr("aluminaContent", "Alumina Content", false, "%", "Number", 3, undefined, "secondary"),
+      attr("serviceTemp", "Max Service Temperature", false, undefined, "Text", 4, undefined, "secondary"),
+      attr("density", "Bulk Density", false, undefined, "Number", 5),
+      attr("manufacturer", "Manufacturer", false, undefined, "Text", 6, undefined, "manufacturer")
+    ],
+    status: "Draft"
+  },
+  {
+    id: "tmpl-liner",
+    name: "Wear Liner Technical Template",
+    nounId: "noun-liner",
+    unspsc: "TBD",
+    attributes: [
+      attr("equipment", "Parent Equipment", true, undefined, "Text", 1, undefined, "primary"),
+      attr("dimensions", "Dimensions", true, "MM", "Text", 2, undefined, "primary"),
+      attr("thickness", "Thickness", false, "MM", "Number", 3, undefined, "secondary"),
+      attr("hardness", "Hardness", false, undefined, "Text", 4, undefined, "secondary"),
+      attr("drawingNumber", "Drawing Number", false, undefined, "Text", 5),
+      attr("manufacturer", "Manufacturer", false, undefined, "Text", 6, undefined, "manufacturer"),
+      attr("partNumber", "Part Number", false, undefined, "Text", 7, undefined, "partNumber")
+    ],
+    status: "Draft"
+  },
+  {
+    id: "tmpl-oring",
+    name: "O-Ring Technical Template",
+    nounId: "noun-oring",
+    unspsc: "TBD",
+    attributes: [
+      attr("insideDiameter", "Inside Diameter", true, "MM", "Number", 1, undefined, "primary"),
+      attr("crossSection", "Cross Section", true, "MM", "Number", 2, undefined, "primary"),
+      attr("material", "Material", true, undefined, "Dropdown", 3, ["NBR", "VITON", "SILICONE", "EPDM"], "primary"),
+      attr("hardness", "Hardness", false, undefined, "Text", 4, undefined, "secondary"),
+      attr("standard", "Standard", false, undefined, "Text", 5),
+      attr("partNumber", "Part Number", false, undefined, "Text", 6, undefined, "partNumber")
+    ],
+    status: "Draft"
   }
 ];
 
