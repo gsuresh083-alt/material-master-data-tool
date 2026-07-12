@@ -10,3 +10,6 @@ vite.config.d.ts
 Material-Templates-PiLog.xlsx
 Material-Templates-Complete.xlsx
 Nouns.xlsx
+
+# Local Netlify folder
+.netlify
