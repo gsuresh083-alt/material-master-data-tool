@@ -128,6 +128,18 @@ describe("rowsToTemplates validation & auto-create", () => {
     expect(result.newModifiers.map((m) => m.name)).toContain("GENERAL");
   });
 
+  it("adds the fallback modifier exactly once (no duplicate GENERAL)", () => {
+    const result = rowsToTemplates(
+      [baseRow({ "Template Name": "Widget Template", Noun: "WIDGET", Modifiers: "" })],
+      nouns,
+      modifiers,
+      attributeTemplates,
+      categories
+    );
+    expect(result.newNouns[0].modifierIds).toHaveLength(1);
+    expect(result.newModifiers.filter((m) => m.name === "GENERAL")).toHaveLength(1);
+  });
+
   it("resolves a Category column to an existing category", () => {
     const result = rowsToTemplates(
       [baseRow({ "Template Name": "Motor Brush Template", Noun: "BRUSH", Category: "Electrical", Modifiers: "CARBON" })],

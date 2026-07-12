@@ -289,12 +289,15 @@ export function rowsToTemplates(
   }
 
   // Every noun needs at least one modifier so the wizard's modifier step works.
-  const fallbackNeeded = [...newNouns, ...nounByName.values()].filter(
+  // nounByName already contains the new nouns, so iterate it alone (no double-add).
+  const fallbackNeeded = [...nounByName.values()].filter(
     (n) => touchedNounIds.has(n.id) && n.modifierIds.length === 0
   );
   if (fallbackNeeded.length) {
     const general = ensureModifier(FALLBACK_MODIFIER_NAME);
-    fallbackNeeded.forEach((n) => n.modifierIds.push(general.id));
+    fallbackNeeded.forEach((n) => {
+      if (!n.modifierIds.includes(general.id)) n.modifierIds.push(general.id);
+    });
   }
 
   // Existing nouns that gained modifiers or a template during this import.
