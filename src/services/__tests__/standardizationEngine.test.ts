@@ -25,6 +25,10 @@ describe("cleanSpecialCharacters", () => {
   it("keeps part-number characters . / # : + -", () => {
     expect(cleanSpecialCharacters("PN-10.5/A#B:C+D")).toBe("PN-10.5/A#B:C+D");
   });
+
+  it("keeps ampersand for manufacturer names like L&T", () => {
+    expect(cleanSpecialCharacters("L&T")).toBe("L&T");
+  });
 });
 
 describe("standardizeText", () => {

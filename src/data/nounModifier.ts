@@ -163,7 +163,71 @@ export const modifiers: Modifier[] = [
   { id: "mod-leather", name: "LEATHER", definition: "Leather construction.", status: "Active" },
   { id: "mod-heatresistant", name: "HEAT RESISTANT", definition: "Heat / flame resistant construction.", status: "Active" },
   { id: "mod-cotton", name: "COTTON", definition: "Cotton / knitted construction.", status: "Active" },
-  { id: "mod-nitrile", name: "NITRILE", definition: "Nitrile coated construction.", status: "Active" }
+  { id: "mod-nitrile", name: "NITRILE", definition: "Nitrile coated construction.", status: "Active" },
+  // --- Electrical: switchgear & panels ---
+  { id: "mod-lt", name: "LT", definition: "Low tension (low voltage) switchgear.", status: "Active" },
+  { id: "mod-ht2", name: "HT", definition: "High tension (high voltage) switchgear.", status: "Active" },
+  { id: "mod-mcc", name: "MCC", definition: "Motor Control Centre panel.", status: "Active" },
+  { id: "mod-pcc", name: "PCC", definition: "Power Control Centre panel.", status: "Active" },
+  { id: "mod-pdb", name: "PDB", definition: "Power Distribution Board.", status: "Active" },
+  { id: "mod-ldb", name: "LDB", definition: "Lighting Distribution Board.", status: "Active" },
+  { id: "mod-controlpanel", name: "CONTROL", definition: "Control / relay panel.", status: "Active" },
+  { id: "mod-plc", name: "PLC", definition: "PLC-based automation panel.", status: "Active" },
+  { id: "mod-copper", name: "COPPER", definition: "Copper conductor construction.", status: "Active" },
+  { id: "mod-aluminium", name: "ALUMINIUM", definition: "Aluminium conductor construction.", status: "Active" },
+  { id: "mod-sandwich", name: "SANDWICH", definition: "Sandwich (compact) busduct construction.", status: "Active" },
+  { id: "mod-loadbreak", name: "LOAD BREAK", definition: "Load-break isolator rating.", status: "Active" },
+  { id: "mod-disconnect", name: "DISCONNECT", definition: "Off-load disconnect switch.", status: "Active" },
+  { id: "mod-rotary", name: "ROTARY", definition: "Rotary actuated device.", status: "Active" },
+  { id: "mod-fixed", name: "FIXED", definition: "Fixed (non-switched) bank.", status: "Active" },
+  { id: "mod-automatic", name: "AUTOMATIC", definition: "Automatic power factor controlled bank.", status: "Active" },
+  { id: "mod-shunt", name: "SHUNT", definition: "Shunt reactor connection.", status: "Active" },
+  { id: "mod-seriesreactor", name: "SERIES", definition: "Series reactor connection.", status: "Active" },
+  { id: "mod-currentlimiting", name: "CURRENT LIMITING", definition: "Current-limiting reactor duty.", status: "Active" },
+  // --- Electrical: earthing & lightning protection ---
+  { id: "mod-gi", name: "GI", definition: "Galvanised iron construction.", status: "Active" },
+  { id: "mod-chemical", name: "CHEMICAL", definition: "Chemical (backfill compound) earthing.", status: "Active" },
+  { id: "mod-gapless", name: "GAPLESS", definition: "Gapless metal-oxide surge arrester.", status: "Active" },
+  { id: "mod-rodarrester", name: "ROD", definition: "Rod gap type arrester.", status: "Active" },
+  // --- Electrical: power backup & conversion ---
+  { id: "mod-online", name: "ONLINE", definition: "Online (double conversion) UPS topology.", status: "Active" },
+  { id: "mod-offline", name: "OFFLINE", definition: "Offline (standby) UPS topology.", status: "Active" },
+  { id: "mod-lineinteractive", name: "LINE INTERACTIVE", definition: "Line-interactive UPS topology.", status: "Active" },
+  { id: "mod-floatcumboost", name: "FLOAT CUM BOOST", definition: "Float-cum-boost battery charger.", status: "Active" },
+  { id: "mod-smps", name: "SMPS BASED", definition: "SMPS-based charger construction.", status: "Active" },
+  { id: "mod-silicon", name: "SILICON", definition: "Silicon diode rectifier.", status: "Active" },
+  { id: "mod-thyristor", name: "THYRISTOR", definition: "Thyristor controlled rectifier.", status: "Active" },
+  { id: "mod-solar", name: "SOLAR", definition: "Solar (PV) inverter.", status: "Active" },
+  { id: "mod-standalone", name: "STANDALONE", definition: "Standalone inverter, off-grid.", status: "Active" },
+  { id: "mod-diesel", name: "DIESEL", definition: "Diesel engine driven.", status: "Active" },
+  // --- Electrical: rotating machine accessories ---
+  { id: "mod-electrographite", name: "ELECTROGRAPHITE", definition: "Electrographite carbon brush grade.", status: "Active" },
+  { id: "mod-resinbonded", name: "RESIN BONDED", definition: "Resin bonded carbon brush grade.", status: "Active" },
+  { id: "mod-metalgraphite", name: "METAL GRAPHITE", definition: "Metal graphite carbon brush grade.", status: "Active" },
+  { id: "mod-slipstandard", name: "STANDARD", definition: "Standard uninsulated construction.", status: "Active" },
+  { id: "mod-insulatedring", name: "INSULATED", definition: "Insulated slip ring construction.", status: "Active" },
+  // --- Electrical: lighting ---
+  { id: "mod-floodlight", name: "FLOOD LIGHT", definition: "Flood light luminaire.", status: "Active" },
+  { id: "mod-streetlight", name: "STREET LIGHT", definition: "Street lighting luminaire.", status: "Active" },
+  { id: "mod-wellglass", name: "WELL GLASS", definition: "Well glass industrial luminaire.", status: "Active" },
+  { id: "mod-bulkhead", name: "BULKHEAD", definition: "Bulkhead luminaire.", status: "Active" },
+  { id: "mod-emergencylight", name: "EMERGENCY", definition: "Emergency / self-contained luminaire.", status: "Active" },
+  // --- Electrical: cable accessories ---
+  { id: "mod-perforated", name: "PERFORATED", definition: "Perforated tray construction.", status: "Active" },
+  { id: "mod-laddertray", name: "LADDER", definition: "Ladder type tray construction.", status: "Active" },
+  { id: "mod-trunking", name: "TRUNKING", definition: "Enclosed trunking construction.", status: "Active" },
+  { id: "mod-bimetallic", name: "BIMETALLIC", definition: "Bimetallic (Cu-Al) lug construction.", status: "Active" },
+  { id: "mod-feedthrough", name: "FEED THROUGH", definition: "Feed-through terminal block.", status: "Active" },
+  { id: "mod-earthterminal", name: "EARTH", definition: "Earth (PE) terminal block.", status: "Active" },
+  { id: "mod-fusedterminal", name: "FUSED", definition: "Fused terminal block.", status: "Active" },
+  { id: "mod-weatherproof", name: "WEATHERPROOF", definition: "Weatherproof enclosure.", status: "Active" },
+  // --- Control switch types (added to the existing SWITCH noun) ---
+  { id: "mod-limitswitch", name: "LIMIT", definition: "Limit switch for position sensing.", status: "Active" },
+  { id: "mod-proximity", name: "PROXIMITY", definition: "Proximity switch, inductive or capacitive.", status: "Active" },
+  { id: "mod-changeover", name: "CHANGEOVER", definition: "Changeover (source transfer) switch.", status: "Active" },
+  { id: "mod-toggle", name: "TOGGLE", definition: "Toggle switch actuator.", status: "Active" },
+  { id: "mod-microswitch", name: "MICRO", definition: "Micro switch, snap-action.", status: "Active" },
+  { id: "mod-footswitch", name: "FOOT", definition: "Foot operated switch.", status: "Active" }
 ];
 
 export const nouns: Noun[] = [
@@ -253,7 +317,19 @@ export const nouns: Noun[] = [
     name: "SWITCH",
     definition: "Electrical or instrument switching device.",
     categoryId: "cat-elect",
-    modifierIds: ["mod-pressure", "mod-level", "mod-flow"],
+    modifierIds: [
+      "mod-pressure",
+      "mod-level",
+      "mod-flow",
+      "mod-limitswitch",
+      "mod-proximity",
+      "mod-selector",
+      "mod-rotary",
+      "mod-changeover",
+      "mod-toggle",
+      "mod-microswitch",
+      "mod-footswitch"
+    ],
     attributeTemplateId: "tmpl-switch",
     status: "Active"
   },
@@ -734,6 +810,192 @@ export const nouns: Noun[] = [
     categoryId: "cat-safety",
     modifierIds: ["mod-leather", "mod-heatresistant", "mod-cotton", "mod-nitrile"],
     attributeTemplateId: "tmpl-glove",
+    status: "Active"
+  },
+  // --- Electrical: switchgear & panels ---
+  {
+    id: "noun-switchgear",
+    name: "SWITCHGEAR",
+    definition: "Assembly of switching, protection and control devices for power distribution.",
+    categoryId: "cat-switchgear",
+    modifierIds: ["mod-lt", "mod-ht2"],
+    attributeTemplateId: "tmpl-switchgear",
+    status: "Active"
+  },
+  {
+    id: "noun-panel",
+    name: "PANEL",
+    definition: "Enclosed electrical panel housing switching, protection, control or automation devices.",
+    categoryId: "cat-switchgear",
+    modifierIds: ["mod-mcc", "mod-pcc", "mod-pdb", "mod-ldb", "mod-controlpanel", "mod-plc"],
+    attributeTemplateId: "tmpl-panel",
+    status: "Active"
+  },
+  {
+    id: "noun-busduct",
+    name: "BUS DUCT",
+    definition: "Enclosed conductor assembly for carrying large currents between switchboards.",
+    categoryId: "cat-switchgear",
+    modifierIds: ["mod-copper", "mod-aluminium", "mod-sandwich"],
+    attributeTemplateId: "tmpl-busduct",
+    status: "Active"
+  },
+  {
+    id: "noun-isolator",
+    name: "ISOLATOR",
+    definition: "Manually operated switching device providing visible circuit isolation.",
+    categoryId: "cat-switchgear",
+    modifierIds: ["mod-loadbreak", "mod-disconnect", "mod-rotary"],
+    attributeTemplateId: "tmpl-isolator",
+    status: "Active"
+  },
+  {
+    id: "noun-capacitorbank",
+    name: "CAPACITOR BANK",
+    definition: "Assembly of power capacitors for reactive power / power factor correction.",
+    categoryId: "cat-switchgear",
+    modifierIds: ["mod-fixed", "mod-automatic"],
+    attributeTemplateId: "tmpl-capacitorbank",
+    status: "Active"
+  },
+  {
+    id: "noun-reactor",
+    name: "REACTOR",
+    definition: "Inductive device used for reactive power compensation or fault current limiting.",
+    categoryId: "cat-switchgear",
+    modifierIds: ["mod-shunt", "mod-seriesreactor", "mod-currentlimiting"],
+    attributeTemplateId: "tmpl-reactor",
+    status: "Active"
+  },
+  // --- Electrical: earthing & lightning protection ---
+  {
+    id: "noun-earthingelectrode",
+    name: "EARTHING ELECTRODE",
+    definition: "Electrode driven into the ground to provide a low-resistance earth connection.",
+    categoryId: "cat-earthing",
+    modifierIds: ["mod-gi", "mod-copper", "mod-chemical"],
+    attributeTemplateId: "tmpl-earthingelectrode",
+    status: "Active"
+  },
+  {
+    id: "noun-surgearrester",
+    name: "SURGE ARRESTER",
+    definition: "Protective device that limits transient overvoltages on electrical equipment.",
+    categoryId: "cat-earthing",
+    modifierIds: ["mod-gapless", "mod-rodarrester"],
+    attributeTemplateId: "tmpl-surgearrester",
+    status: "Active"
+  },
+  // --- Electrical: power backup & conversion ---
+  {
+    id: "noun-ups",
+    name: "UPS",
+    definition: "Uninterruptible power supply providing backup power on mains failure.",
+    categoryId: "cat-powerbackup",
+    modifierIds: ["mod-online", "mod-offline", "mod-lineinteractive"],
+    attributeTemplateId: "tmpl-ups",
+    status: "Active"
+  },
+  {
+    id: "noun-batterycharger",
+    name: "BATTERY CHARGER",
+    definition: "Equipment that charges and maintains a battery bank from AC mains.",
+    categoryId: "cat-powerbackup",
+    modifierIds: ["mod-floatcumboost", "mod-smps"],
+    attributeTemplateId: "tmpl-batterycharger",
+    status: "Active"
+  },
+  {
+    id: "noun-rectifier",
+    name: "RECTIFIER",
+    definition: "Device converting AC supply to DC output.",
+    categoryId: "cat-powerbackup",
+    modifierIds: ["mod-silicon", "mod-thyristor"],
+    attributeTemplateId: "tmpl-rectifier",
+    status: "Active"
+  },
+  {
+    id: "noun-inverter",
+    name: "INVERTER",
+    definition: "Device converting DC supply to AC output.",
+    categoryId: "cat-powerbackup",
+    modifierIds: ["mod-solar", "mod-standalone"],
+    attributeTemplateId: "tmpl-inverter",
+    status: "Active"
+  },
+  // --- Electrical: rotating machines & accessories ---
+  {
+    id: "noun-generator",
+    name: "GENERATOR",
+    definition: "Rotating machine that converts mechanical energy into electrical energy.",
+    categoryId: "cat-rotatingmachines",
+    modifierIds: ["mod-diesel", "mod-ac", "mod-dc"],
+    attributeTemplateId: "tmpl-generator",
+    status: "Active"
+  },
+  {
+    id: "noun-carbonbrush",
+    name: "CARBON BRUSH",
+    definition: "Sliding electrical contact for motors, generators and slip rings.",
+    categoryId: "cat-rotatingmachines",
+    modifierIds: ["mod-electrographite", "mod-resinbonded", "mod-metalgraphite"],
+    attributeTemplateId: "tmpl-carbonbrush",
+    status: "Active"
+  },
+  {
+    id: "noun-slipring",
+    name: "SLIP RING",
+    definition: "Rotary electrical contact assembly for transferring power to a rotating structure.",
+    categoryId: "cat-rotatingmachines",
+    modifierIds: ["mod-slipstandard", "mod-insulatedring"],
+    attributeTemplateId: "tmpl-slipring",
+    status: "Active"
+  },
+  // --- Electrical: lighting ---
+  {
+    id: "noun-luminaire",
+    name: "LUMINAIRE",
+    definition: "Complete lighting fixture housing a lamp and its control gear.",
+    categoryId: "cat-lighting",
+    modifierIds: ["mod-floodlight", "mod-streetlight", "mod-wellglass", "mod-bulkhead", "mod-emergencylight"],
+    attributeTemplateId: "tmpl-luminaire",
+    status: "Active"
+  },
+  // --- Electrical: cable accessories ---
+  {
+    id: "noun-cabletray",
+    name: "CABLE TRAY",
+    definition: "Structural support system for routing and containing cables.",
+    categoryId: "cat-cableaccessories",
+    modifierIds: ["mod-perforated", "mod-laddertray", "mod-trunking"],
+    attributeTemplateId: "tmpl-cabletray",
+    status: "Active"
+  },
+  {
+    id: "noun-cablelug",
+    name: "CABLE LUG",
+    definition: "Terminal connector crimped onto a cable end for termination.",
+    categoryId: "cat-cableaccessories",
+    modifierIds: ["mod-copper", "mod-aluminium", "mod-bimetallic"],
+    attributeTemplateId: "tmpl-cablelug",
+    status: "Active"
+  },
+  {
+    id: "noun-terminalblock",
+    name: "TERMINAL BLOCK",
+    definition: "Modular block for terminating and connecting field wiring.",
+    categoryId: "cat-cableaccessories",
+    modifierIds: ["mod-feedthrough", "mod-earthterminal", "mod-fusedterminal", "mod-disconnect"],
+    attributeTemplateId: "tmpl-terminalblock",
+    status: "Active"
+  },
+  {
+    id: "noun-junctionbox",
+    name: "JUNCTION BOX",
+    definition: "Enclosure housing cable joints, terminations or branch connections.",
+    categoryId: "cat-cableaccessories",
+    modifierIds: ["mod-flameproof", "mod-weatherproof", "mod-gi"],
+    attributeTemplateId: "tmpl-junctionbox",
     status: "Active"
   }
 ];

@@ -6,7 +6,7 @@ const escapeRegExp = (value: string) => value.replace(/[.*+?^${}()|[\]\\]/g, "\\
 export const normalizeWhitespace = (value: string) => value.replace(/\s+/g, " ").trim();
 
 export const cleanSpecialCharacters = (value: string) =>
-  value.replace(/[^\w\s.,;/#:+-]/g, " ").replace(/_/g, " ");
+  value.replace(/[^\w\s.,;/#:+&-]/g, " ").replace(/_/g, " ");
 
 export const standardizeText = (value: string, uppercase = true) => {
   let output = cleanSpecialCharacters(value);

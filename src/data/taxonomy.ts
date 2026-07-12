@@ -45,7 +45,14 @@ export const categories: Category[] = [
   { id: "cat-rolling", name: "Rolling Mill", path: ["Rolling Mill"] },
   { id: "cat-matlhandling", name: "Material Handling", path: ["Material Handling"] },
   { id: "cat-fittings", name: "Pipe Fittings", parentId: "cat-fluid", path: ["Fluid Handling", "Pipe Fittings"] },
-  { id: "cat-transformers", name: "Transformers", parentId: "cat-elect", path: ["Electrical", "Transformers"] }
+  { id: "cat-transformers", name: "Transformers", parentId: "cat-elect", path: ["Electrical", "Transformers"] },
+  // --- Electrical subcategories ---
+  { id: "cat-switchgear", name: "Switchgear & Panels", parentId: "cat-elect", path: ["Electrical", "Switchgear & Panels"] },
+  { id: "cat-earthing", name: "Earthing & Lightning Protection", parentId: "cat-elect", path: ["Electrical", "Earthing & Lightning Protection"] },
+  { id: "cat-powerbackup", name: "Power Backup & Conversion", parentId: "cat-elect", path: ["Electrical", "Power Backup & Conversion"] },
+  { id: "cat-rotatingmachines", name: "Rotating Machines", parentId: "cat-elect", path: ["Electrical", "Rotating Machines"] },
+  { id: "cat-lighting", name: "Lighting", parentId: "cat-elect", path: ["Electrical", "Lighting"] },
+  { id: "cat-cableaccessories", name: "Cable Accessories", parentId: "cat-elect", path: ["Electrical", "Cable Accessories"] }
 ];
 
 export const categoryById = (id: string) => categories.find((category) => category.id === id);

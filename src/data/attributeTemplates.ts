@@ -1083,6 +1083,317 @@ export const attributeTemplates: AttributeTemplate[] = [
       attr("manufacturer", "Manufacturer", false, undefined, "Text", 6, undefined, "manufacturer")
     ],
     status: "Active"
+  },
+
+  // ===========================================================================
+  // ELECTRICAL — comprehensive coverage: switchgear & panels, earthing &
+  // lightning protection, power backup & conversion, rotating machines &
+  // accessories, lighting, and cable accessories.
+  // ===========================================================================
+
+  // ---- Switchgear & Panels ----
+  {
+    id: "tmpl-switchgear",
+    name: "Switchgear Template",
+    nounId: "noun-switchgear",
+    attributes: [
+      attr("voltageClass", "Voltage Class", true, undefined, "Dropdown", 1, ["LT", "HT"], undefined, "Modifier already states LT/HT; captured here for filtering"),
+      attr("ratedVoltage", "Rated Voltage", true, "KV", "Number", 2, undefined, "primary"),
+      attr("ratedCurrent", "Rated Current", true, "A", "Number", 3, undefined, "primary"),
+      attr("breakingCapacity", "Short Circuit Breaking Capacity", false, "KA", "Number", 4, undefined, "secondary"),
+      attr("busbarConfig", "Busbar Configuration", false, undefined, "Dropdown", 5, ["SINGLE BUS", "DOUBLE BUS", "RING MAIN"]),
+      attr("ipRating", "IP / Protection", false, undefined, "Text", 6),
+      attr("manufacturer", "Manufacturer", false, undefined, "Text", 7, undefined, "manufacturer"),
+      attr("model", "Model Number", false, undefined, "Text", 8, undefined, "model")
+    ],
+    status: "Active"
+  },
+  {
+    id: "tmpl-panel",
+    name: "Electrical Panel Template",
+    nounId: "noun-panel",
+    attributes: [
+      attr("panelType", "Panel Type", true, undefined, "Dropdown", 1, ["MCC", "PCC", "PDB", "LDB", "CONTROL", "PLC"], undefined, "Modifier already states the panel type; captured here for filtering"),
+      attr("ratedVoltage", "Rated Voltage", true, "V", "Number", 2, undefined, "primary"),
+      attr("ratedCurrent", "Rated Current", true, "A", "Number", 3, undefined, "primary"),
+      attr("numberOfFeeders", "Number of Feeders", false, undefined, "Number", 4, undefined, "secondary"),
+      attr("mounting", "Mounting", false, undefined, "Dropdown", 5, ["FLOOR", "WALL", "FREE STANDING"]),
+      attr("ipRating", "IP / Protection", false, undefined, "Text", 6),
+      attr("drawingNumber", "Drawing / GA Number", false, undefined, "Text", 7),
+      attr("manufacturer", "Manufacturer", false, undefined, "Text", 8, undefined, "manufacturer")
+    ],
+    status: "Active"
+  },
+  {
+    id: "tmpl-busduct",
+    name: "Bus Duct Template",
+    nounId: "noun-busduct",
+    attributes: [
+      attr("conductorMaterial", "Conductor Material", true, undefined, "Dropdown", 1, ["COPPER", "ALUMINIUM"], undefined, "Modifier already states conductor material"),
+      attr("ratedCurrent", "Rated Current", true, "A", "Number", 2, undefined, "primary"),
+      attr("ratedVoltage", "Rated Voltage", true, "V", "Number", 3, undefined, "primary"),
+      attr("length", "Length", false, "M", "Number", 4, undefined, "secondary"),
+      attr("enclosureType", "Enclosure Type", false, undefined, "Dropdown", 5, ["INDOOR", "OUTDOOR"]),
+      attr("ipRating", "IP / Protection", false, undefined, "Text", 6),
+      attr("manufacturer", "Manufacturer", false, undefined, "Text", 7, undefined, "manufacturer")
+    ],
+    status: "Active"
+  },
+  {
+    id: "tmpl-isolator",
+    name: "Isolator Template",
+    nounId: "noun-isolator",
+    attributes: [
+      attr("isolatorType", "Isolator Type", true, undefined, "Dropdown", 1, ["LOAD BREAK", "DISCONNECT", "ROTARY"], undefined, "Modifier already states isolator type"),
+      attr("ratedCurrent", "Rated Current", true, "A", "Number", 2, undefined, "primary"),
+      attr("ratedVoltage", "Rated Voltage", true, "V", "Number", 3, undefined, "primary"),
+      attr("poles", "Poles", false, undefined, "Dropdown", 4, ["1P", "2P", "3P", "4P"], "secondary"),
+      attr("mounting", "Mounting", false, undefined, "Dropdown", 5, ["PANEL", "DIN RAIL", "DOOR INTERLOCKED"]),
+      attr("manufacturer", "Manufacturer", false, undefined, "Text", 6, undefined, "manufacturer"),
+      attr("partNumber", "Part Number", false, undefined, "Text", 7, undefined, "partNumber")
+    ],
+    status: "Active"
+  },
+  {
+    id: "tmpl-capacitorbank",
+    name: "Capacitor Bank Template",
+    nounId: "noun-capacitorbank",
+    attributes: [
+      attr("bankType", "Bank Type", true, undefined, "Dropdown", 1, ["FIXED", "AUTOMATIC"], undefined, "Modifier already states bank type"),
+      attr("ratedKvar", "Rated Reactive Power", true, "KVAR", "Number", 2, undefined, "primary"),
+      attr("ratedVoltage", "Rated Voltage", true, "V", "Number", 3, undefined, "primary"),
+      attr("numberOfSteps", "Number of Steps", false, undefined, "Number", 4, undefined, "secondary"),
+      attr("connection", "Connection", false, undefined, "Dropdown", 5, ["STAR", "DELTA"]),
+      attr("manufacturer", "Manufacturer", false, undefined, "Text", 6, undefined, "manufacturer")
+    ],
+    status: "Active"
+  },
+  {
+    id: "tmpl-reactor",
+    name: "Reactor Template",
+    nounId: "noun-reactor",
+    attributes: [
+      attr("reactorType", "Reactor Type", true, undefined, "Dropdown", 1, ["SHUNT", "SERIES", "CURRENT LIMITING"], undefined, "Modifier already states reactor type"),
+      attr("ratedCurrent", "Rated Current", true, "A", "Number", 2, undefined, "primary"),
+      attr("ratedVoltage", "Rated Voltage", true, "V", "Number", 3, undefined, "primary"),
+      attr("impedance", "Impedance", false, "%", "Number", 4, undefined, "secondary"),
+      attr("cooling", "Cooling", false, undefined, "Dropdown", 5, ["AIR CORE", "OIL IMMERSED", "DRY TYPE"]),
+      attr("manufacturer", "Manufacturer", false, undefined, "Text", 6, undefined, "manufacturer")
+    ],
+    status: "Active"
+  },
+
+  // ---- Earthing & Lightning Protection ----
+  {
+    id: "tmpl-earthingelectrode",
+    name: "Earthing Electrode Template",
+    nounId: "noun-earthingelectrode",
+    attributes: [
+      attr("electrodeType", "Electrode Type", true, undefined, "Dropdown", 1, ["GI", "COPPER", "CHEMICAL"], undefined, "Modifier already states electrode type"),
+      attr("diameter", "Diameter", true, "MM", "Number", 2, undefined, "primary"),
+      attr("length", "Length", true, "M", "Number", 3, undefined, "primary"),
+      attr("resistance", "Earth Resistance", false, "OHM", "Number", 4, undefined, "secondary"),
+      attr("standard", "Standard", false, undefined, "Text", 5),
+      attr("manufacturer", "Manufacturer", false, undefined, "Text", 6, undefined, "manufacturer")
+    ],
+    status: "Active"
+  },
+  {
+    id: "tmpl-surgearrester",
+    name: "Surge Arrester Template",
+    nounId: "noun-surgearrester",
+    attributes: [
+      attr("arresterType", "Arrester Type", true, undefined, "Dropdown", 1, ["GAPLESS", "ROD"], undefined, "Modifier already states arrester type"),
+      attr("ratedVoltage", "Rated Voltage", true, "KV", "Number", 2, undefined, "primary"),
+      attr("dischargeCurrent", "Nominal Discharge Current", true, "KA", "Number", 3, undefined, "primary"),
+      attr("class", "Protection Class", false, undefined, "Text", 4, undefined, "secondary"),
+      attr("mounting", "Mounting", false, undefined, "Dropdown", 5, ["POLE", "PANEL", "STATION"]),
+      attr("manufacturer", "Manufacturer", false, undefined, "Text", 6, undefined, "manufacturer")
+    ],
+    status: "Active"
+  },
+
+  // ---- Power Backup & Conversion ----
+  {
+    id: "tmpl-ups",
+    name: "UPS Template",
+    nounId: "noun-ups",
+    attributes: [
+      attr("topology", "Topology", true, undefined, "Dropdown", 1, ["ONLINE", "OFFLINE", "LINE INTERACTIVE"], undefined, "Modifier already states the topology"),
+      attr("capacity", "Capacity", true, "KVA", "Number", 2, undefined, "primary"),
+      attr("backupTime", "Backup Time", false, "MIN", "Number", 3, undefined, "primary"),
+      attr("inputVoltage", "Input Voltage", false, "V", "Number", 4, undefined, "secondary"),
+      attr("outputVoltage", "Output Voltage", false, "V", "Number", 5),
+      attr("batteryType", "Battery Type", false, undefined, "Dropdown", 6, ["VRLA", "LI-ION", "LEAD ACID"]),
+      attr("manufacturer", "Manufacturer", false, undefined, "Text", 7, undefined, "manufacturer"),
+      attr("model", "Model Number", false, undefined, "Text", 8, undefined, "model")
+    ],
+    status: "Active"
+  },
+  {
+    id: "tmpl-batterycharger",
+    name: "Battery Charger Template",
+    nounId: "noun-batterycharger",
+    attributes: [
+      attr("chargerType", "Charger Type", true, undefined, "Dropdown", 1, ["FLOAT CUM BOOST", "SMPS BASED"], undefined, "Modifier already states charger type"),
+      attr("outputVoltage", "Output Voltage", true, "V", "Number", 2, undefined, "primary"),
+      attr("outputCurrent", "Output Current", true, "A", "Number", 3, undefined, "primary"),
+      attr("inputSupply", "Input Supply", false, undefined, "Text", 4, undefined, "secondary", "e.g. 415V 3PH AC"),
+      attr("manufacturer", "Manufacturer", false, undefined, "Text", 5, undefined, "manufacturer"),
+      attr("model", "Model Number", false, undefined, "Text", 6, undefined, "model")
+    ],
+    status: "Active"
+  },
+  {
+    id: "tmpl-rectifier",
+    name: "Rectifier Template",
+    nounId: "noun-rectifier",
+    attributes: [
+      attr("rectifierType", "Rectifier Type", true, undefined, "Dropdown", 1, ["SILICON", "THYRISTOR"], undefined, "Modifier already states rectifier type"),
+      attr("outputVoltage", "Output Voltage", true, "V", "Number", 2, undefined, "primary"),
+      attr("outputCurrent", "Output Current", true, "A", "Number", 3, undefined, "primary"),
+      attr("manufacturer", "Manufacturer", false, undefined, "Text", 4, undefined, "manufacturer"),
+      attr("model", "Model Number", false, undefined, "Text", 5, undefined, "model")
+    ],
+    status: "Active"
+  },
+  {
+    id: "tmpl-inverter",
+    name: "Inverter Template",
+    nounId: "noun-inverter",
+    attributes: [
+      attr("inverterType", "Inverter Type", true, undefined, "Dropdown", 1, ["SOLAR", "STANDALONE"], undefined, "Modifier already states inverter type"),
+      attr("capacity", "Capacity", true, "KW", "Number", 2, undefined, "primary"),
+      attr("inputVoltage", "Input DC Voltage", false, "V", "Number", 3, undefined, "primary"),
+      attr("outputVoltage", "Output AC Voltage", false, "V", "Number", 4, undefined, "secondary"),
+      attr("efficiency", "Efficiency", false, "%", "Number", 5),
+      attr("manufacturer", "Manufacturer", false, undefined, "Text", 6, undefined, "manufacturer"),
+      attr("model", "Model Number", false, undefined, "Text", 7, undefined, "model")
+    ],
+    status: "Active"
+  },
+
+  // ---- Rotating Machines & Accessories ----
+  {
+    id: "tmpl-generator",
+    name: "Generator Template",
+    nounId: "noun-generator",
+    attributes: [
+      attr("driveType", "Drive Type", true, undefined, "Dropdown", 1, ["DIESEL", "AC", "DC"], undefined, "Modifier already states the drive type"),
+      attr("powerRating", "Power Rating", true, "KVA", "Number", 2, undefined, "primary"),
+      attr("ratedVoltage", "Rated Voltage", true, "V", "Number", 3, undefined, "primary"),
+      attr("speed", "Speed", false, "RPM", "Number", 4, undefined, "secondary"),
+      attr("frequency", "Frequency", false, "HZ", "Number", 5),
+      attr("phase", "Phase", false, undefined, "Dropdown", 6, ["SINGLE", "THREE"]),
+      attr("manufacturer", "Manufacturer", false, undefined, "Text", 7, undefined, "manufacturer"),
+      attr("model", "Model Number", false, undefined, "Text", 8, undefined, "model")
+    ],
+    status: "Active"
+  },
+  {
+    id: "tmpl-carbonbrush",
+    name: "Carbon Brush Template",
+    nounId: "noun-carbonbrush",
+    attributes: [
+      attr("grade", "Grade", true, undefined, "Dropdown", 1, ["ELECTROGRAPHITE", "RESIN BONDED", "METAL GRAPHITE"], undefined, "Modifier already states the grade"),
+      attr("width", "Width", true, "MM", "Number", 2, undefined, "primary"),
+      attr("thickness", "Thickness", true, "MM", "Number", 3, undefined, "primary"),
+      attr("length", "Length", false, "MM", "Number", 4, undefined, "secondary"),
+      attr("pigtailType", "Pigtail / Terminal", false, undefined, "Text", 5),
+      attr("manufacturer", "Manufacturer", false, undefined, "Text", 6, undefined, "manufacturer"),
+      attr("partNumber", "Part Number", false, undefined, "Text", 7, undefined, "partNumber")
+    ],
+    status: "Active"
+  },
+  {
+    id: "tmpl-slipring",
+    name: "Slip Ring Template",
+    nounId: "noun-slipring",
+    attributes: [
+      attr("construction", "Construction", true, undefined, "Dropdown", 1, ["STANDARD", "INSULATED"], undefined, "Modifier already states construction"),
+      attr("boreDiameter", "Bore Diameter", true, "MM", "Number", 2, undefined, "primary"),
+      attr("outsideDiameter", "Outside Diameter", true, "MM", "Number", 3, undefined, "primary"),
+      attr("numberOfRings", "Number of Rings", false, undefined, "Number", 4, undefined, "secondary"),
+      attr("manufacturer", "Manufacturer", false, undefined, "Text", 5, undefined, "manufacturer"),
+      attr("partNumber", "Part Number", false, undefined, "Text", 6, undefined, "partNumber")
+    ],
+    status: "Active"
+  },
+
+  // ---- Lighting ----
+  {
+    id: "tmpl-luminaire",
+    name: "Luminaire Template",
+    nounId: "noun-luminaire",
+    attributes: [
+      attr("luminaireType", "Luminaire Type", true, undefined, "Dropdown", 1, ["FLOOD LIGHT", "STREET LIGHT", "WELL GLASS", "BULKHEAD", "EMERGENCY"], undefined, "Modifier already states the luminaire type"),
+      attr("wattage", "Wattage", true, "W", "Number", 2, undefined, "primary"),
+      attr("voltage", "Voltage", false, "V", "Number", 3, undefined, "primary"),
+      attr("lampType", "Lamp Type", false, undefined, "Dropdown", 4, ["LED", "CFL", "SODIUM", "METAL HALIDE", "HALOGEN"], "secondary"),
+      attr("protection", "Protection", false, undefined, "Dropdown", 5, ["IP54", "IP65", "IP66", "FLAMEPROOF"]),
+      attr("bodyMaterial", "Body Material", false, undefined, "Dropdown", 6, ["ALUMINIUM", "GI", "PC", "SS"]),
+      attr("manufacturer", "Manufacturer", false, undefined, "Text", 7, undefined, "manufacturer"),
+      attr("model", "Model Number", false, undefined, "Text", 8, undefined, "model")
+    ],
+    status: "Active"
+  },
+
+  // ---- Cable Accessories ----
+  {
+    id: "tmpl-cabletray",
+    name: "Cable Tray Template",
+    nounId: "noun-cabletray",
+    attributes: [
+      attr("trayType", "Tray Type", true, undefined, "Dropdown", 1, ["PERFORATED", "LADDER", "TRUNKING"], undefined, "Modifier already states the tray type"),
+      attr("width", "Width", true, "MM", "Number", 2, undefined, "primary"),
+      attr("height", "Height", false, "MM", "Number", 3, undefined, "primary"),
+      attr("length", "Length", false, "M", "Number", 4, undefined, "secondary"),
+      attr("material", "Material", false, undefined, "Dropdown", 5, ["GI", "SS304", "SS316", "ALUMINIUM", "FRP"]),
+      attr("thickness", "Sheet Thickness", false, "MM", "Number", 6),
+      attr("manufacturer", "Manufacturer", false, undefined, "Text", 7, undefined, "manufacturer")
+    ],
+    status: "Active"
+  },
+  {
+    id: "tmpl-cablelug",
+    name: "Cable Lug Template",
+    nounId: "noun-cablelug",
+    attributes: [
+      attr("material", "Material", true, undefined, "Dropdown", 1, ["COPPER", "ALUMINIUM", "BIMETALLIC"], undefined, "Modifier already states the material"),
+      attr("cableSize", "Cable Size", true, "SQMM", "Number", 2, undefined, "primary"),
+      attr("holeSize", "Stud / Hole Size", false, "MM", "Number", 3, undefined, "secondary"),
+      attr("lugType", "Lug Type", false, undefined, "Dropdown", 4, ["RING", "PIN", "FORK"]),
+      attr("manufacturer", "Manufacturer", false, undefined, "Text", 5, undefined, "manufacturer")
+    ],
+    status: "Active"
+  },
+  {
+    id: "tmpl-terminalblock",
+    name: "Terminal Block Template",
+    nounId: "noun-terminalblock",
+    attributes: [
+      attr("blockType", "Block Type", true, undefined, "Dropdown", 1, ["FEED THROUGH", "EARTH", "FUSED", "DISCONNECT"], undefined, "Modifier already states the block type"),
+      attr("ratedCurrent", "Rated Current", true, "A", "Number", 2, undefined, "primary"),
+      attr("ratedVoltage", "Rated Voltage", true, "V", "Number", 3, undefined, "primary"),
+      attr("conductorSize", "Conductor Size", false, "SQMM", "Text", 4, undefined, "secondary"),
+      attr("mounting", "Mounting", false, undefined, "Dropdown", 5, ["DIN RAIL", "PANEL"]),
+      attr("manufacturer", "Manufacturer", false, undefined, "Text", 6, undefined, "manufacturer")
+    ],
+    status: "Active"
+  },
+  {
+    id: "tmpl-junctionbox",
+    name: "Junction Box Template",
+    nounId: "noun-junctionbox",
+    attributes: [
+      attr("boxType", "Box Type", true, undefined, "Dropdown", 1, ["FLAMEPROOF", "WEATHERPROOF", "GI"], undefined, "Modifier already states the box type"),
+      attr("dimensions", "Dimensions", true, "MM", "Text", 2, undefined, "primary", "e.g. 300 X 300 X 150"),
+      attr("numberOfTerminals", "Number of Terminals", false, undefined, "Number", 3, undefined, "secondary"),
+      attr("material", "Material", false, undefined, "Dropdown", 4, ["MS", "SS304", "GI", "PC"]),
+      attr("protection", "Protection", false, undefined, "Text", 5, undefined, undefined, "e.g. IP65, Ex d IIB T4"),
+      attr("manufacturer", "Manufacturer", false, undefined, "Text", 6, undefined, "manufacturer")
+    ],
+    status: "Active"
   }
 ];
 
