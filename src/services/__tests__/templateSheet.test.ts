@@ -2,32 +2,36 @@ import { describe, expect, it } from "vitest";
 import { rowsToTemplates, templatesToRows, type TemplateRow } from "../templateSheet";
 import { attributeTemplates } from "../../data/attributeTemplates";
 import { nouns, modifiers } from "../../data/nounModifier";
+import { categories } from "../../data/taxonomy";
 
 describe("templatesToRows", () => {
   it("emits one row per attribute with template columns repeated", () => {
     const bearing = attributeTemplates.find((t) => t.id === "tmpl-bearing")!;
-    const rows = templatesToRows([bearing], nouns, modifiers);
+    const rows = templatesToRows([bearing], nouns, modifiers, categories);
     expect(rows).toHaveLength(bearing.attributes.length);
     expect(rows[0]["Template ID"]).toBe("tmpl-bearing");
     expect(rows[0].Noun).toBe("BEARING");
+    expect(rows[0].Category).toContain("Bearings");
     expect(rows.every((r) => r["Template Name"] === bearing.name)).toBe(true);
   });
 
   it("serialises modifier-specific templates with modifier names", () => {
     const oem = attributeTemplates.find((t) => t.id === "tmpl-oem")!;
-    const rows = templatesToRows([oem], nouns, modifiers);
+    const rows = templatesToRows([oem], nouns, modifiers, categories);
     expect(rows[0].Modifiers).toContain("OEM");
   });
 });
 
 describe("rowsToTemplates round-trip", () => {
-  it("reconstructs every seed template faithfully", () => {
-    const rows = templatesToRows(attributeTemplates, nouns, modifiers);
-    const result = rowsToTemplates(rows, nouns, modifiers, attributeTemplates);
+  it("reconstructs every seed template faithfully with no new entities", () => {
+    const rows = templatesToRows(attributeTemplates, nouns, modifiers, categories);
+    const result = rowsToTemplates(rows, nouns, modifiers, attributeTemplates, categories);
     expect(result.errors).toEqual([]);
     expect(result.templates).toHaveLength(attributeTemplates.length);
     expect(result.updated).toBe(attributeTemplates.length);
     expect(result.created).toBe(0);
+    expect(result.newNouns).toHaveLength(0);
+    expect(result.newModifiers).toHaveLength(0);
 
     const roundTrip = result.templates.find((t) => t.id === "tmpl-bearing")!;
     const original = attributeTemplates.find((t) => t.id === "tmpl-bearing")!;
@@ -37,12 +41,12 @@ describe("rowsToTemplates round-trip", () => {
     expect(roundTrip.attributes.map((a) => a.dataType)).toEqual(original.attributes.map((a) => a.dataType));
   });
 
-  it("preserves modifier-specific template resolution", () => {
-    const rows = templatesToRows(attributeTemplates, nouns, modifiers);
-    const result = rowsToTemplates(rows, nouns, modifiers, attributeTemplates);
-    const oem = result.templates.find((t) => t.id === "tmpl-oem")!;
-    const oemMod = modifiers.find((m) => m.name === "OEM")!;
-    expect(oem.modifierIds).toContain(oemMod.id);
+  it("does not mutate the source nouns' modifier lists", () => {
+    const bearing = nouns.find((n) => n.name === "BEARING")!;
+    const before = [...bearing.modifierIds];
+    const rows = templatesToRows(attributeTemplates, nouns, modifiers, categories);
+    rowsToTemplates(rows, nouns, modifiers, attributeTemplates, categories);
+    expect(bearing.modifierIds).toEqual(before);
   });
 });
 
@@ -50,6 +54,7 @@ const baseRow = (over: Partial<TemplateRow>): TemplateRow => ({
   "Template ID": "",
   "Template Name": "Actuator Template",
   Noun: "VALVE",
+  Category: "",
   Modifiers: "",
   UNSPSC: "",
   Status: "Active",
@@ -65,33 +70,88 @@ const baseRow = (over: Partial<TemplateRow>): TemplateRow => ({
   ...over
 });
 
-describe("rowsToTemplates validation", () => {
+describe("rowsToTemplates validation & auto-create", () => {
   it("creates a new template when Template ID is blank", () => {
-    const result = rowsToTemplates([baseRow({})], nouns, modifiers, attributeTemplates);
+    const result = rowsToTemplates([baseRow({})], nouns, modifiers, attributeTemplates, categories);
     expect(result.errors).toEqual([]);
     expect(result.created).toBe(1);
     expect(result.templates[0].id).toMatch(/^tmpl/);
     expect(result.templates[0].nounId).toBe(nouns.find((n) => n.name === "VALVE")!.id);
   });
 
-  it("errors on an unknown noun", () => {
-    const result = rowsToTemplates([baseRow({ Noun: "FLUX CAPACITOR" })], nouns, modifiers, attributeTemplates);
-    expect(result.templates).toHaveLength(0);
-    expect(result.errors.join(" ")).toMatch(/FLUX CAPACITOR/);
+  it("auto-creates a missing noun instead of erroring, with default category", () => {
+    const result = rowsToTemplates(
+      [baseRow({ "Template Name": "Abrasive Wheel Template", Noun: "ABRASIVE", Modifiers: "WHEEL" })],
+      nouns,
+      modifiers,
+      attributeTemplates,
+      categories
+    );
+    expect(result.errors).toEqual([]);
+    expect(result.newNouns).toHaveLength(1);
+    expect(result.newNouns[0].name).toBe("ABRASIVE");
+    expect(result.newNouns[0].categoryId).toBe("cat-general");
+    // its new template is wired to the new noun and the new modifier
+    expect(result.templates[0].nounId).toBe(result.newNouns[0].id);
+    expect(result.newModifiers.map((m) => m.name)).toContain("WHEEL");
+    // noun's default template + modifier are set so the wizard works
+    expect(result.newNouns[0].attributeTemplateId).toBe(result.templates[0].id);
+    expect(result.newNouns[0].modifierIds.length).toBeGreaterThan(0);
   });
 
-  it("errors when a dropdown has no allowed values", () => {
+  it("groups multiple modifier-specific templates under one new noun", () => {
+    const mk = (name: string, mod: string): TemplateRow =>
+      baseRow({ "Template Name": name, Noun: "ABRASIVE", Modifiers: mod, "Attribute Label": "Grit", "Attribute Key": "grit", "Data Type": "Text" });
+    const result = rowsToTemplates(
+      [mk("Abrasive Sheet", "SHEET"), mk("Abrasive Stone", "STONE"), mk("Abrasive Wheel", "WHEEL")],
+      nouns,
+      modifiers,
+      attributeTemplates,
+      categories
+    );
+    expect(result.errors).toEqual([]);
+    expect(result.newNouns).toHaveLength(1);
+    expect(result.newNouns[0].modifierIds).toHaveLength(3);
+    expect(result.templates).toHaveLength(3);
+    expect(result.newModifiers.map((m) => m.name).sort()).toEqual(["SHEET", "STONE", "WHEEL"]);
+  });
+
+  it("assigns a fallback modifier when a new noun has no modifiers", () => {
+    const result = rowsToTemplates(
+      [baseRow({ "Template Name": "Absorbent Template", Noun: "ABSORBENT", Modifiers: "" })],
+      nouns,
+      modifiers,
+      attributeTemplates,
+      categories
+    );
+    expect(result.newNouns[0].modifierIds.length).toBeGreaterThan(0);
+    expect(result.newModifiers.map((m) => m.name)).toContain("GENERAL");
+  });
+
+  it("resolves a Category column to an existing category", () => {
+    const result = rowsToTemplates(
+      [baseRow({ "Template Name": "Motor Brush Template", Noun: "BRUSH", Category: "Electrical", Modifiers: "CARBON" })],
+      nouns,
+      modifiers,
+      attributeTemplates,
+      categories
+    );
+    expect(result.newNouns[0].categoryId).toBe("cat-elect");
+  });
+
+  it("still errors when a dropdown has no allowed values", () => {
     const result = rowsToTemplates(
       [baseRow({ "Data Type": "Dropdown", "Allowed Values": "" })],
       nouns,
       modifiers,
-      attributeTemplates
+      attributeTemplates,
+      categories
     );
     expect(result.errors.join(" ")).toMatch(/Allowed Values/);
   });
 
-  it("errors when a template has no mandatory attribute", () => {
-    const result = rowsToTemplates([baseRow({ Mandatory: "No" })], nouns, modifiers, attributeTemplates);
+  it("still errors when a template has no mandatory attribute", () => {
+    const result = rowsToTemplates([baseRow({ Mandatory: "No" })], nouns, modifiers, attributeTemplates, categories);
     expect(result.errors.join(" ")).toMatch(/mandatory/i);
   });
 
@@ -100,7 +160,8 @@ describe("rowsToTemplates validation", () => {
       [baseRow({ "Data Type": "Dropdown", "Allowed Values": "A | B | C" })],
       nouns,
       modifiers,
-      attributeTemplates
+      attributeTemplates,
+      categories
     );
     expect(result.templates[0].attributes[0].allowedValues).toEqual(["A", "B", "C"]);
   });

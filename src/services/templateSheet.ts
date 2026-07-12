@@ -1,4 +1,4 @@
-import type { Attribute, AttributeTemplate, Modifier, Noun } from "../types";
+import type { Attribute, AttributeTemplate, Category, Modifier, Noun } from "../types";
 import { uid } from "../utils/cn";
 
 /**
@@ -6,12 +6,17 @@ import { uid } from "../utils/cn";
  * One row per attribute; template-level columns repeat down the group so the
  * sheet stays human-editable in Excel. These functions have no file / xlsx
  * dependency and are unit tested; the xlsx read/write lives in templateExcel.ts.
+ *
+ * Import is bulk-load friendly: nouns and modifiers referenced by the sheet but
+ * not yet in the system are CREATED (surfaced in the preview), so a full master
+ * list loads in one pass instead of requiring every noun to pre-exist.
  */
 
 export const TEMPLATE_COLUMNS = [
   "Template ID",
   "Template Name",
   "Noun",
+  "Category",
   "Modifiers",
   "UNSPSC",
   "Status",
@@ -30,28 +35,46 @@ export type TemplateRow = Record<(typeof TEMPLATE_COLUMNS)[number], string | num
 
 const DATA_TYPES = ["Text", "Number", "Dropdown", "Boolean", "Date"];
 const ROLES = ["primary", "secondary", "manufacturer", "model", "partNumber"];
+const DEFAULT_CATEGORY_ID = "cat-general";
+const FALLBACK_MODIFIER_NAME = "GENERAL";
 
 const cell = (row: TemplateRow, key: (typeof TEMPLATE_COLUMNS)[number]): string =>
   row[key] === undefined || row[key] === null ? "" : String(row[key]).trim();
 
 const isYes = (value: string) => /^(y|yes|true|1|mandatory|m)$/i.test(value.trim());
 
+const splitList = (value: string): string[] => {
+  if (!value.trim()) return [];
+  return value
+    .split(value.includes("|") ? "|" : ",")
+    .map((v) => v.trim())
+    .filter(Boolean);
+};
+
 // ---------------------------------------------------------------------------
 // Templates → rows (export)
 // ---------------------------------------------------------------------------
-export function templatesToRows(templates: AttributeTemplate[], nouns: Noun[], modifiers: Modifier[]): TemplateRow[] {
-  const nounName = (id: string) => nouns.find((n) => n.id === id)?.name ?? id;
+export function templatesToRows(
+  templates: AttributeTemplate[],
+  nouns: Noun[],
+  modifiers: Modifier[],
+  categories: Category[] = []
+): TemplateRow[] {
+  const nounById = new Map(nouns.map((n) => [n.id, n]));
   const modifierName = (id: string) => modifiers.find((m) => m.id === id)?.name ?? id;
+  const categoryPath = (id: string) => categories.find((c) => c.id === id)?.path.join(" / ") ?? "";
 
   const rows: TemplateRow[] = [];
   for (const template of templates) {
+    const noun = nounById.get(template.nounId);
     const modifierNames = (template.modifierIds ?? []).map(modifierName).join(" | ");
     const attributes = [...template.attributes].sort((a, b) => a.sequence - b.sequence);
     for (const attribute of attributes) {
       rows.push({
         "Template ID": template.id,
         "Template Name": template.name,
-        Noun: nounName(template.nounId),
+        Noun: noun?.name ?? template.nounId,
+        Category: noun ? categoryPath(noun.categoryId) : "",
         Modifiers: modifierNames,
         UNSPSC: template.unspsc ?? "",
         Status: template.status,
@@ -75,29 +98,50 @@ export function templatesToRows(templates: AttributeTemplate[], nouns: Noun[], m
 // ---------------------------------------------------------------------------
 export interface ParsedTemplates {
   templates: AttributeTemplate[];
+  newNouns: Noun[];
+  updatedNouns: Noun[];
+  newModifiers: Modifier[];
   errors: string[];
   created: number;
   updated: number;
 }
 
-const splitList = (value: string): string[] => {
-  if (!value.trim()) return [];
-  return value
-    .split(value.includes("|") ? "|" : ",")
-    .map((v) => v.trim())
-    .filter(Boolean);
-};
-
 export function rowsToTemplates(
   rows: TemplateRow[],
   nouns: Noun[],
   modifiers: Modifier[],
-  existing: AttributeTemplate[]
+  existing: AttributeTemplate[],
+  categories: Category[] = []
 ): ParsedTemplates {
   const errors: string[] = [];
-  const nounByName = new Map(nouns.map((n) => [n.name.trim().toUpperCase(), n]));
+
+  // Working registries so repeated names within one import reuse the same entity.
+  const nounByName = new Map(nouns.map((n) => [n.name.trim().toUpperCase(), { ...n, modifierIds: [...n.modifierIds] }]));
   const modifierByName = new Map(modifiers.map((m) => [m.name.trim().toUpperCase(), m]));
   const existingById = new Map(existing.map((t) => [t.id, t]));
+  const existingNounIds = new Set(nouns.map((n) => n.id));
+
+  const categoryByKey = new Map<string, Category>();
+  categories.forEach((c) => {
+    categoryByKey.set(c.name.trim().toUpperCase(), c);
+    categoryByKey.set(c.path.join(" / ").trim().toUpperCase(), c);
+    categoryByKey.set(c.path.join(">").trim().toUpperCase(), c);
+  });
+  const defaultCategoryId = categories.find((c) => c.id === DEFAULT_CATEGORY_ID)?.id ?? categories[0]?.id ?? DEFAULT_CATEGORY_ID;
+
+  const newNouns: Noun[] = [];
+  const newModifiers: Modifier[] = [];
+  const touchedNounIds = new Set<string>();
+
+  const ensureModifier = (name: string): Modifier => {
+    const key = name.trim().toUpperCase();
+    const found = modifierByName.get(key);
+    if (found) return found;
+    const created: Modifier = { id: uid("mod"), name: key, definition: `${key} — imported modifier.`, status: "Active" };
+    modifierByName.set(key, created);
+    newModifiers.push(created);
+    return created;
+  };
 
   // Group rows by a stable key: Template ID if present, else Template Name.
   const groups = new Map<string, TemplateRow[]>();
@@ -126,28 +170,44 @@ export function rowsToTemplates(
     const head = groupRows[0];
     const name = cell(head, "Template Name");
     const nounRaw = cell(head, "Noun");
-    const noun = nounByName.get(nounRaw.toUpperCase());
     const label = name || key;
 
     if (!name) {
       errors.push(`Template "${key}": missing Template Name.`);
       continue;
     }
-    if (!noun) {
-      errors.push(`Template "${label}": noun "${nounRaw}" does not exist. Create the noun first, or fix the spelling.`);
+    if (!nounRaw) {
+      errors.push(`Template "${label}": missing Noun.`);
       continue;
+    }
+
+    // Resolve or create the noun.
+    const nounKey = nounRaw.toUpperCase();
+    let noun = nounByName.get(nounKey);
+    if (!noun) {
+      const catRaw = cell(head, "Category").toUpperCase();
+      const categoryId = categoryByKey.get(catRaw)?.id ?? defaultCategoryId;
+      noun = {
+        id: uid("noun"),
+        name: nounKey,
+        definition: `${nounKey} — imported material noun.`,
+        categoryId,
+        modifierIds: [],
+        attributeTemplateId: "", // set to the first template that uses this noun
+        status: "Active"
+      };
+      nounByName.set(nounKey, noun);
+      newNouns.push(noun);
     }
 
     const providedId = cell(head, "Template ID");
     const id = providedId || uid("tmpl");
     const isUpdate = existingById.has(id);
 
-    // Resolve modifiers (optional — only for modifier-specific templates).
+    // Resolve / create modifiers for this template.
     const modifierIds: string[] = [];
     for (const modName of splitList(cell(head, "Modifiers"))) {
-      const modifier = modifierByName.get(modName.toUpperCase());
-      if (!modifier) errors.push(`Template "${label}": modifier "${modName}" does not exist.`);
-      else modifierIds.push(modifier.id);
+      modifierIds.push(ensureModifier(modName).id);
     }
 
     const statusRaw = cell(head, "Status").toLowerCase();
@@ -175,8 +235,7 @@ export function rowsToTemplates(
       }
       const roleRaw = cell(row, "Description Role").toLowerCase();
       const descriptionRole = ROLES.find((r) => r.toLowerCase() === roleRaw) as Attribute["descriptionRole"] | undefined;
-      const seqRaw = cell(row, "Attr Seq");
-      const sequence = Number(seqRaw) || attributes.length + 1;
+      const sequence = Number(cell(row, "Attr Seq")) || attributes.length + 1;
 
       attributes.push({
         id: attrKey,
@@ -201,12 +260,19 @@ export function rowsToTemplates(
       continue;
     }
 
-    // Normalise sequences to 1..n in the order given.
     attributes
       .sort((a, b) => a.sequence - b.sequence)
       .forEach((a, i) => {
         a.sequence = i + 1;
       });
+
+    // Wire the noun: accumulate this template's modifiers, and default the
+    // noun's template to the first one that references it.
+    modifierIds.forEach((mid) => {
+      if (!noun!.modifierIds.includes(mid)) noun!.modifierIds.push(mid);
+    });
+    if (!noun.attributeTemplateId) noun.attributeTemplateId = id;
+    touchedNounIds.add(noun.id);
 
     templates.push({
       id,
@@ -222,5 +288,17 @@ export function rowsToTemplates(
     else created += 1;
   }
 
-  return { templates, errors, created, updated };
+  // Every noun needs at least one modifier so the wizard's modifier step works.
+  const fallbackNeeded = [...newNouns, ...nounByName.values()].filter(
+    (n) => touchedNounIds.has(n.id) && n.modifierIds.length === 0
+  );
+  if (fallbackNeeded.length) {
+    const general = ensureModifier(FALLBACK_MODIFIER_NAME);
+    fallbackNeeded.forEach((n) => n.modifierIds.push(general.id));
+  }
+
+  // Existing nouns that gained modifiers or a template during this import.
+  const updatedNouns = [...nounByName.values()].filter((n) => touchedNounIds.has(n.id) && existingNounIds.has(n.id));
+
+  return { templates, newNouns, updatedNouns, newModifiers, errors, created, updated };
 }

@@ -16,7 +16,7 @@ const DATA_TYPES: AttributeDataType[] = ["Text", "Number", "Dropdown", "Boolean"
 const ROLES: NonNullable<Attribute["descriptionRole"]>[] = ["primary", "secondary", "manufacturer", "model", "partNumber"];
 
 export function TemplateManager() {
-  const { templates, nouns, modifiers, settings, saveTemplate, pushToast } = useApp();
+  const { templates, nouns, modifiers, categories, settings, saveTemplate, importTemplateData, pushToast } = useApp();
   const { role } = useAuth();
   const canGovern = role === "reviewer" || role === "admin";
   const [selectedId, setSelectedId] = useState(templates[0]?.id ?? "");
@@ -111,7 +111,7 @@ export function TemplateManager() {
   const exportExcel = async () => {
     setBusy(true);
     try {
-      await exportTemplatesToExcel(templates, nouns, modifiers);
+      await exportTemplatesToExcel(templates, nouns, modifiers, categories);
       pushToast({ title: "Templates exported", body: `${templates.length} templates written to Material-Templates.xlsx`, tone: "success" });
     } catch (error) {
       console.error(error);
@@ -124,11 +124,11 @@ export function TemplateManager() {
   const onFilePicked = async (file: File) => {
     setBusy(true);
     try {
-      const result = await importTemplatesFromExcel(file, nouns, modifiers, templates);
+      const result = await importTemplatesFromExcel(file, nouns, modifiers, templates, categories);
       setImportResult(result);
     } catch (error) {
       console.error(error);
-      pushToast({ title: "Could not read file", body: "Ensure it is an .xlsx exported from this tool.", tone: "danger" });
+      pushToast({ title: "Could not read file", body: "Ensure it is an .xlsx with a Templates sheet.", tone: "danger" });
     } finally {
       setBusy(false);
       if (fileInput.current) fileInput.current.value = "";
@@ -137,12 +137,16 @@ export function TemplateManager() {
 
   const applyImport = () => {
     if (!importResult) return;
-    importResult.templates.forEach(saveTemplate);
-    pushToast({
-      title: "Templates imported",
-      body: `${importResult.created} created, ${importResult.updated} updated`,
-      tone: "success"
+    importTemplateData({
+      templates: importResult.templates,
+      newNouns: importResult.newNouns,
+      updatedNouns: importResult.updatedNouns,
+      newModifiers: importResult.newModifiers
     });
+    const bits = [`${importResult.created} created`, `${importResult.updated} updated`];
+    if (importResult.newNouns.length) bits.push(`${importResult.newNouns.length} new nouns`);
+    if (importResult.newModifiers.length) bits.push(`${importResult.newModifiers.length} new modifiers`);
+    pushToast({ title: "Templates imported", body: bits.join(" · "), tone: "success" });
     if (importResult.templates[0]) setSelectedId(importResult.templates[0].id);
     setImportResult(null);
     setDraft(null);
@@ -466,10 +470,31 @@ export function TemplateManager() {
         {importResult && (
           <div className="space-y-4">
             <div className="flex flex-wrap gap-2">
-              <Badge tone="success">{importResult.created} new</Badge>
+              <Badge tone="success">{importResult.created} templates new</Badge>
               <Badge tone="info">{importResult.updated} updated</Badge>
+              {importResult.newNouns.length > 0 && <Badge tone="warning">{importResult.newNouns.length} new nouns</Badge>}
+              {importResult.newModifiers.length > 0 && <Badge tone="warning">{importResult.newModifiers.length} new modifiers</Badge>}
               {importResult.errors.length > 0 && <Badge tone="danger">{importResult.errors.length} errors</Badge>}
             </div>
+
+            {(importResult.newNouns.length > 0 || importResult.newModifiers.length > 0) && importResult.errors.length === 0 && (
+              <div className="rounded-lg bg-amber-50 p-3 text-xs text-amber-800 ring-1 ring-amber-200">
+                {importResult.newNouns.length > 0 && (
+                  <p>
+                    <span className="font-semibold">New nouns will be created:</span>{" "}
+                    {importResult.newNouns.slice(0, 30).map((n) => n.name).join(", ")}
+                    {importResult.newNouns.length > 30 ? `, +${importResult.newNouns.length - 30} more` : ""} (default category General Items — recategorize later).
+                  </p>
+                )}
+                {importResult.newModifiers.length > 0 && (
+                  <p className="mt-1">
+                    <span className="font-semibold">New modifiers:</span>{" "}
+                    {importResult.newModifiers.slice(0, 40).map((m) => m.name).join(", ")}
+                    {importResult.newModifiers.length > 40 ? `, +${importResult.newModifiers.length - 40} more` : ""}.
+                  </p>
+                )}
+              </div>
+            )}
 
             {importResult.errors.length > 0 ? (
               <div className="rounded-lg bg-red-50 p-3 ring-1 ring-red-200">

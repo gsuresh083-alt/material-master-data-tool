@@ -63,6 +63,13 @@ interface AppContextValue {
   mapModifierToNoun: (nounId: string, modifierId: string) => void;
   // template actions
   saveTemplate: (template: AttributeTemplate) => void;
+  /** Bulk apply an Excel import: new/updated nouns, modifiers and templates in one pass. */
+  importTemplateData: (data: {
+    templates: AttributeTemplate[];
+    newNouns: Noun[];
+    updatedNouns: Noun[];
+    newModifiers: Modifier[];
+  }) => void;
   // settings
   updateSettings: (settings: AppSettings) => void;
   resetAll: () => void;
@@ -303,6 +310,33 @@ export function AppProvider({ children }: { children: ReactNode }) {
     [repo]
   );
 
+  const importTemplateData = useCallback<AppContextValue["importTemplateData"]>(
+    ({ templates: tpls, newNouns, updatedNouns, newModifiers }) => {
+      if (newModifiers.length) {
+        setModifiers((prev) => [...prev, ...newModifiers]);
+        newModifiers.forEach((m) => repo.upsertModifier(m));
+      }
+      const nounChanges = [...newNouns, ...updatedNouns];
+      if (nounChanges.length) {
+        setNouns((prev) => {
+          const byId = new Map(prev.map((n) => [n.id, n]));
+          nounChanges.forEach((n) => byId.set(n.id, n));
+          return [...byId.values()];
+        });
+        nounChanges.forEach((n) => repo.upsertNoun(n));
+      }
+      if (tpls.length) {
+        setTemplates((prev) => {
+          const byId = new Map(prev.map((t) => [t.id, t]));
+          tpls.forEach((t) => byId.set(t.id, t));
+          return [...byId.values()];
+        });
+        tpls.forEach((t) => repo.upsertTemplate(t));
+      }
+    },
+    [repo]
+  );
+
   const updateSettings = useCallback(
     (next: AppSettings) => {
       setSettings(next);
@@ -349,6 +383,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       addModifier,
       mapModifierToNoun,
       saveTemplate,
+      importTemplateData,
       updateSettings,
       resetAll,
       pushToast,
@@ -375,6 +410,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       addModifier,
       mapModifierToNoun,
       saveTemplate,
+      importTemplateData,
       updateSettings,
       resetAll,
       pushToast,
